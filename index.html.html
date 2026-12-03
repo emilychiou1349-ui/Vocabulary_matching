@@ -1,0 +1,3390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三年級國語文第7～12課 學力測驗素養練習</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入慶祝彩帶套件 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- 載入溫潤可愛的圓體與黑體字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #fdfbf7;
+      background-image: radial-gradient(#e7e2d8 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .font-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    }
+
+    /* 標楷體與黑體切換支援（提高權重確保生效） */
+    body.font-mode-kai,
+    body.font-mode-kai .font-title,
+    body.font-mode-kai button,
+    body.font-mode-kai select,
+    body.font-mode-kai input {
+      font-family: 'BiauKai', 'DFKai-SB', '標楷體', 'Noto Sans TC', serif !important;
+    }
+    body.font-mode-sans {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    /* 注音排版樣式 */
+    ruby {
+      ruby-align: center;
+    }
+    rt {
+      font-size: 0.45em;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    /* 卡片微幅浮動與答錯搖晃動畫 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.3s ease-in-out;
+    }
+
+    /* 自訂捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5f5f4;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6d3d1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a29e;
+    }
+  </style>
+</head>
+<body class="font-mode-sans text-stone-800 min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white/95 backdrop-blur-md border-b-2 border-amber-200 sticky top-0 z-40 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-xl sm:text-2xl shadow-sm shrink-0">
+          🦉
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-md tracking-wider">三年級國語文</span>
+            <span class="text-xs font-bold text-stone-500 hidden sm:inline">學力測驗素養命題模式</span>
+          </div>
+          <h1 class="font-title text-lg sm:text-2xl font-black text-stone-800 tracking-tight">
+            第7～12課生字詞語 素養闖關卷
+          </h1>
+        </div>
+      </div>
+
+      <!-- 課別與模式切換群組 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 練習模式切換選單 -->
+        <div class="relative inline-flex items-center">
+          <label for="modeSelect" class="sr-only">選擇複習模式</label>
+          <select id="modeSelect" onchange="switchPracticeMode(this.value)" class="appearance-none bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm pl-3.5 pr-9 py-2 rounded-xl shadow-sm cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-teal-300">
+            <option value="exam" class="bg-white text-stone-800 font-bold" selected>📝 學力測驗模擬考</option>
+            <option value="match" class="bg-white text-stone-800 font-bold">⚡ 語詞意思閃電配對</option>
+            <option value="cloze" class="bg-white text-stone-800 font-bold">🧩 課本例詞填填看</option>
+            <option value="mistakes" class="bg-white text-stone-800 font-bold">🎯 錯題特訓本 (0題)</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-white">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+              <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 課別切換選單 -->
+        <div class="relative inline-flex items-center">
+          <label for="lessonSelect" class="sr-only">選擇練習課別</label>
+          <select id="lessonSelect" onchange="switchExamScope(this.value)" class="appearance-none bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm pl-3.5 pr-9 py-2 rounded-xl shadow-sm cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <option value="L12" class="bg-white text-stone-800 font-bold" selected>🧧 第12課專練 (18題)</option>
+            <option value="L11" class="bg-white text-stone-800 font-bold">🔧 第11課專練 (18題)</option>
+            <option value="L10" class="bg-white text-stone-800 font-bold">🎊 第10課專練 (18題)</option>
+            <option value="L9" class="bg-white text-stone-800 font-bold">⛰️ 第9課專練 (18題)</option>
+            <option value="L8" class="bg-white text-stone-800 font-bold">🏖️ 第8課專練 (16題)</option>
+            <option value="L7" class="bg-white text-stone-800 font-bold">❄️ 第7課專練 (16題)</option>
+            <option value="all" class="bg-white text-stone-800 font-bold">🌟 七～十二課總複習 (隨機25題)</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-white">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+              <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 課本生字小辭典按鈕 -->
+        <button onclick="openDictionaryModal()" class="bg-teal-50 hover:bg-teal-100 text-teal-800 border-2 border-teal-300 font-bold px-3 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition active:scale-95">
+          <span>📖</span>
+          <span>課本生字小辭典 (87字)</span>
+        </button>
+
+        <!-- 黑體 / 標楷體切換按鈕 -->
+        <button id="fontFamilyToggleBtn" onclick="toggleFontFamily()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 font-bold px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition" title="切換黑體或標楷體">
+          字體：黑體 ✍️
+        </button>
+
+        <!-- 字級切換按鈕 -->
+        <button id="fontToggleBtn" onclick="toggleFontSize()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 font-bold px-2.5 py-1.5 rounded-xl text-xs sm:text-sm transition" title="切換文字大小">
+          字級：中 🔍
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       主體內容區 1：學力測驗模擬考 (與錯題特訓)
+       ========================================================= -->
+  <main id="examMainView" class="max-w-6xl mx-auto w-full flex-1 px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    
+    <!-- 左側：主要閱讀與作答卡片 (佔 8 欄) -->
+    <section class="lg:col-span-8 flex flex-col gap-4">
+      
+      <!-- 題目狀態與計時器列 -->
+      <div class="bg-white rounded-2xl p-3.5 sm:px-5 border-2 border-stone-200 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="lessonTagBadge" class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded-full">🧧 第十二課生字</span>
+          <span id="categoryBadge" class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full">一字多義情境推論</span>
+          <span id="examRefTag" class="text-xs font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md">仿學力測驗題型</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-stone-600">
+          <span>第 <strong id="currentQNumDisplay" class="text-amber-600 text-base sm:text-lg">1</strong> / <span id="totalQNumDisplay">18</span> 題</span>
+          <span class="text-stone-300">|</span>
+          <span class="flex items-center gap-1">⏱️ <span id="timerText" class="font-mono">00:00</span></span>
+        </div>
+      </div>
+
+      <!-- 長文閱讀題組文章區 (僅在閱讀理解題顯示) -->
+      <div id="passageContainer" class="hidden bg-amber-50/90 rounded-3xl p-5 sm:p-6 border-2 border-amber-300 shadow-2xs">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-amber-200">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📖</span>
+            <h2 id="passageTitle" class="font-title text-lg sm:text-xl font-black text-amber-950">短文閱讀</h2>
+          </div>
+          <button onclick="readPassageAloud()" class="bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-full shadow-2xs transition flex items-center gap-1">
+            <span>🔊</span> 朗讀短文
+          </button>
+        </div>
+        <div id="passageBody" class="text-base sm:text-lg text-stone-800 leading-loose space-y-3 font-medium">
+          <!-- 動態填入文章段落 -->
+        </div>
+      </div>
+
+      <!-- 單題作答主卡片 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-stone-200 shadow-sm">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-black text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">請選出最適合的答案</span>
+            <span class="hidden sm:inline text-[11px] font-bold text-stone-400">（可用鍵盤 1～4 選答、← → 換題）</span>
+          </div>
+          <button onclick="readCurrentQuestionAloud()" class="bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-900 text-xs font-bold px-3 py-1.5 rounded-full transition flex items-center gap-1 shrink-0">
+            <span>🔊</span> 朗讀題目
+          </button>
+        </div>
+
+        <!-- 題幹文字 -->
+        <div id="questionStem" class="text-lg sm:text-xl font-bold text-stone-800 leading-relaxed mb-6 whitespace-pre-line">
+          載入題目中...
+        </div>
+
+        <!-- 四個作答選項 -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- 動態產生 ① ② ③ ④ 選項 -->
+        </div>
+
+        <!-- 老師解題小叮嚀解析區 -->
+        <div id="explanationBox" class="hidden mt-6 bg-teal-50 border-2 border-teal-300 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="explanationStatusIcon" class="text-xl">💡</span>
+            <h3 id="explanationTitle" class="font-black text-teal-900 text-base sm:text-lg">老師解題小叮嚀</h3>
+          </div>
+          <p id="explanationText" class="text-sm sm:text-base text-teal-950 leading-relaxed font-medium">
+            <!-- 解析說明 -->
+          </p>
+        </div>
+
+        <!-- 底部操作按鈕列 -->
+        <div class="mt-6 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="prevBtn" onclick="goPrevQuestion()" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
+            ⬅ 上一題
+          </button>
+
+          <button onclick="revealSingleAnswer()" class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition">
+            💡 看這題解析
+          </button>
+
+          <button id="nextBtn" onclick="goNextQuestion()" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition">
+            下一題 ➡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側：模擬學力檢測 2B 鉛筆畫記答案卡 (佔 4 欄) -->
+    <aside class="lg:col-span-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-stone-200 shadow-sm sticky top-20">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-stone-100">
+          <div>
+            <h2 class="font-title text-lg font-black text-stone-800 flex items-center gap-1.5">
+              <span>✏️</span> 模擬畫記答案卡
+            </h2>
+            <p class="text-[11px] text-stone-500 font-medium">點選題號可快速跳題檢查</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-bold text-stone-500 block">已畫記題數</span>
+            <span id="answeredCountBadge" class="text-base font-black text-teal-600">0 / 18</span>
+          </div>
+        </div>
+
+        <!-- 題號泡泡格清單 -->
+        <div id="omrGrid" class="max-h-[46vh] overflow-y-auto pr-1 space-y-1">
+          <!-- 動態產生答案卡題號 -->
+        </div>
+
+        <!-- 交卷與重新測驗按鈕 -->
+        <div class="mt-4 pt-3 border-t border-stone-100 space-y-2">
+          <button id="submitExamBtn" onclick="preSubmitCheck()" class="w-full py-3 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm sm:text-base shadow-md transition active:scale-98 flex items-center justify-center gap-2">
+            <span>📮</span> 交卷看成績與能力分析
+          </button>
+          <button onclick="resetCurrentExam()" class="w-full py-2 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs sm:text-sm transition">
+            🔄 重新開始本回練習
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- =========================================================
+       主體內容區 2：⚡ 語詞意思閃電配對遊戲
+       ========================================================= -->
+  <section id="matchGameView" class="hidden max-w-5xl mx-auto w-full flex-1 px-3 sm:px-6 py-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-8 border-2 border-amber-300 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-stone-100">
+        <div>
+          <span class="bg-amber-100 text-amber-900 text-xs font-black px-2.5 py-1 rounded-full">課前 3 分鐘暖身遊戲</span>
+          <h2 class="font-title text-xl sm:text-2xl font-black text-stone-800 mt-1">⚡ 語詞意思閃電配對</h2>
+          <p class="text-xs sm:text-sm text-stone-500 font-medium">先點選左邊的「生字＋注音」，再點選右邊對應的「課本解釋」吧！</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-2xl text-center">
+            <span class="text-[11px] font-bold text-stone-500 block">已完成配對</span>
+            <span id="matchProgressText" class="text-base sm:text-lg font-black text-teal-600">0 / 6</span>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-2xl text-center">
+            <span class="text-[11px] font-bold text-stone-500 block">連擊加分</span>
+            <span id="matchComboText" class="text-base sm:text-lg font-black text-rose-600">🔥 0</span>
+          </div>
+          <button onclick="initMatchGame()" class="bg-amber-500 hover:bg-amber-600 text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-sm transition active:scale-95">
+            🔄 換一組新題目
+          </button>
+        </div>
+      </div>
+
+      <!-- 雙欄配對區 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+        <!-- 左欄：生字卡 (佔 4 欄) -->
+        <div class="md:col-span-4 space-y-2.5">
+          <div class="text-xs font-black text-amber-800 bg-amber-100/70 px-3 py-1.5 rounded-xl text-center">① 點選生字 (可聽發音)</div>
+          <div id="matchLeftCol" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 右欄：解釋卡 (佔 8 欄) -->
+        <div class="md:col-span-8 space-y-2.5">
+          <div class="text-xs font-black text-teal-800 bg-teal-100/70 px-3 py-1.5 rounded-xl text-center">② 點選符合的課本意思</div>
+          <div id="matchRightCol" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 過關慶祝橫幅 -->
+      <div id="matchWinBanner" class="hidden mt-6 bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5 text-center">
+        <span class="text-4xl block mb-1">🎉</span>
+        <h3 class="font-title text-xl sm:text-2xl font-black text-emerald-900">太神啦！全部配對成功！</h3>
+        <p id="matchWinSubtext" class="text-sm font-bold text-emerald-700 mt-1">你已經完全掌握這組生字的意思囉！</p>
+        <button onclick="initMatchGame()" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm px-6 py-2.5 rounded-xl shadow-sm transition">
+          🚀 再玩一回合
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       主體內容區 3：🧩 課本例詞填填看 (語詞活用挑戰)
+       ========================================================= -->
+  <section id="clozeGameView" class="hidden max-w-4xl mx-auto w-full flex-1 px-3 sm:px-6 py-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-8 border-2 border-teal-300 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-stone-100">
+        <div>
+          <span class="bg-teal-100 text-teal-900 text-xs font-black px-2.5 py-1 rounded-full">把生字放進語詞裡記憶</span>
+          <h2 class="font-title text-xl sm:text-2xl font-black text-stone-800 mt-1">🧩 課本例詞填填看</h2>
+          <p class="text-xs sm:text-sm text-stone-500 font-medium">根據提示的「意思解釋」，幫句子挑出最適合的「課本例詞」！</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs sm:text-sm font-black text-stone-600 bg-stone-100 px-3 py-1.5 rounded-xl">
+            第 <span id="clozeIndexText" class="text-teal-600 text-base">1</span> / <span id="clozeTotalText">10</span> 題
+          </span>
+          <button onclick="initClozeGame()" class="bg-teal-600 hover:bg-teal-700 text-white font-black text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition">
+            🔄 重新抽題
+          </button>
+        </div>
+      </div>
+
+      <!-- 題目提示卡 -->
+      <div id="clozeCardBody" class="space-y-5">
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="text-lg">💡</span>
+            <span class="text-xs font-black text-amber-900 bg-amber-200/70 px-2 py-0.5 rounded-md">字義線索提示</span>
+            <span id="clozeLessonTag" class="text-xs font-bold text-stone-500">第12課</span>
+          </div>
+          <p id="clozeHintText" class="text-base sm:text-lg font-bold text-stone-800 leading-relaxed">
+            載入中...
+          </p>
+        </div>
+
+        <!-- 四個例詞選項 -->
+        <div id="clozeOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- 動態產生四個課本例詞按鈕 -->
+        </div>
+
+        <!-- 即時回饋與例詞解析 -->
+        <div id="clozeFeedbackBox" class="hidden rounded-2xl p-4 border-2">
+          <p id="clozeFeedbackTitle" class="font-black text-base mb-1"></p>
+          <p id="clozeFeedbackDetail" class="text-sm font-medium"></p>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button id="clozeNextBtn" onclick="nextClozeQuestion()" class="hidden bg-amber-500 hover:bg-amber-600 text-white font-black text-sm px-6 py-2.5 rounded-xl shadow-sm transition">
+            下一題 ➡
+          </button>
+        </div>
+      </div>
+
+      <!-- 例詞填填看過關結算畫面 -->
+      <div id="clozeFinishBanner" class="hidden mt-4 bg-teal-50 border-2 border-teal-400 rounded-3xl p-6 text-center">
+        <span class="text-5xl block mb-2">🌟</span>
+        <h3 class="font-title text-2xl font-black text-teal-950">例詞大挑戰完成！</h3>
+        <p id="clozeFinishSummary" class="text-base font-bold text-teal-800 mt-2">你在這回合總共答對了 10 / 10 題！</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <button onclick="initClozeGame()" class="bg-teal-600 hover:bg-teal-700 text-white font-black text-sm px-6 py-2.5 rounded-xl shadow-sm transition">
+            🚀 再挑戰一回合
+          </button>
+          <button onclick="switchPracticeMode('exam')" class="bg-amber-500 hover:bg-amber-600 text-white font-black text-sm px-6 py-2.5 rounded-xl shadow-sm transition">
+            📝 回到學力測驗模擬考
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾版權與小提醒 -->
+  <footer class="mt-auto py-4 text-center text-xs text-stone-400 font-medium">
+    三年級國語文第7～12課生字詞語互動練習系統｜結合縣市學力檢測素養命題精神設計
+  </footer>
+
+  <!-- =========================================================
+       彈窗 0：未作答題目友善提醒確認 Modal (取代 confirm)
+       ========================================================= -->
+  <div id="unansweredModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-amber-400 shadow-2xl text-center">
+      <span class="text-4xl block mb-2">🧐</span>
+      <h3 class="font-title text-xl font-black text-stone-800">還有題目還沒畫記喔！</h3>
+      <p id="unansweredDesc" class="text-sm sm:text-base text-stone-600 font-medium mt-2 leading-relaxed">
+        你還有 3 題還沒作答，確定要直接交卷，還是先回去把題目寫完呢？
+      </p>
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button onclick="jumpToFirstUnanswered()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm shadow-sm transition">
+          ✏️ 帶我去寫未完成題目
+        </button>
+        <button onclick="confirmDirectSubmit()" class="px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
+          📮 沒關係，直接交卷
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       彈窗 1：交卷成績單與五大能力分析 Modal
+       ========================================================= -->
+  <div id="resultModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 hidden">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border-4 border-amber-400 shadow-2xl text-center">
+      <div>
+        <span class="text-4xl block mb-1">🏆</span>
+        <h2 class="font-title text-2xl sm:text-3xl font-black text-stone-800">學力測驗模擬成績單</h2>
+        <p id="resultPraiseText" class="text-amber-700 font-bold mt-1 text-sm sm:text-base">太棒了！你已經掌握了課本生字與素養題型！</p>
+
+        <div class="mt-4 inline-flex flex-wrap justify-center items-center gap-4 sm:gap-6 bg-amber-50 px-6 py-3 rounded-2xl border-2 border-amber-200">
+          <div>
+            <span class="text-xs text-stone-500 font-bold block">總分 (滿分100)</span>
+            <span id="finalScoreText" class="text-3xl sm:text-4xl font-black text-teal-600">100</span>
+          </div>
+          <div class="h-10 w-0.5 bg-amber-200 hidden sm:block"></div>
+          <div>
+            <span class="text-xs text-stone-500 font-bold block">答對題數</span>
+            <span id="finalCorrectRatio" class="text-xl sm:text-2xl font-black text-stone-800">18 / 18</span>
+          </div>
+          <div class="h-10 w-0.5 bg-amber-200 hidden sm:block"></div>
+          <div>
+            <span class="text-xs text-stone-500 font-bold block">作答時間</span>
+            <span id="finalTimeSpent" class="text-lg sm:text-xl font-black text-amber-700 font-mono">05:20</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 五大能力診斷長條圖 -->
+      <div class="mt-6 text-left bg-stone-50 p-4 sm:p-5 rounded-2xl border border-stone-200">
+        <h3 class="font-black text-stone-800 text-sm sm:text-base mb-3 flex items-center gap-1.5">
+          <span>📊</span> 五大語文素養能力分析
+        </h3>
+        <div id="abilityBarsContainer" class="space-y-3">
+          <!-- 動態產生能力指標長條圖 -->
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="closeResultModal()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm sm:text-base shadow-sm transition">
+          🔍 檢視每題詳解
+        </button>
+        <button onclick="restartExamFromModal()" class="px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm sm:text-base transition">
+          🔄 再挑戰一次
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       彈窗 2：課本第7～12課生字小辭典 Modal (含搜尋與發音)
+       ========================================================= -->
+  <div id="dictionaryModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 hidden">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col p-5 sm:p-7 border-4 border-teal-400 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-stone-100">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📖</span>
+          <div>
+            <h3 class="font-title text-xl sm:text-2xl font-black text-teal-900">課本第7～12課 生字多義小辭典 (87字)</h3>
+            <p class="text-xs text-stone-500 font-medium">點擊喇叭或任何「課本例詞」標籤，都能聆聽標準發音喔！</p>
+          </div>
+        </div>
+        <button onclick="closeDictionaryModal()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-rose-100 text-stone-500 hover:text-rose-600 font-black text-lg flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- 課別篩選標籤與搜尋框 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 my-3">
+        <div class="flex flex-wrap gap-1.5">
+          <button id="dictTabAll" onclick="setDictionaryTab('ALL')" class="py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-teal-50 transition">
+            📚 全部 (87字)
+          </button>
+          <button id="dictTabL7" onclick="setDictionaryTab('L7')" class="py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-amber-50 transition">
+            ❄️ 第七課 (13字)
+          </button>
+          <button id="dictTabL8" onclick="setDictionaryTab('L8')" class="py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-teal-50 transition">
+            🏖️ 第八課 (15字)
+          </button>
+          <button id="dictTabL9" onclick="setDictionaryTab('L9')" class="py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-indigo-50 transition">
+            ⛰️ 第九課 (15字)
+          </button>
+          <button id="dictTabL10" onclick="setDictionaryTab('L10')" class="py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-rose-50 transition">
+            🎊 第十課 (15字)
+          </button>
+          <button id="dictTabL11" onclick="setDictionaryTab('L11')" class="py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-amber-50 transition">
+            🔧 第十一課 (15字)
+          </button>
+          <button id="dictTabL12" onclick="setDictionaryTab('L12')" class="py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-amber-500 text-white shadow-sm transition">
+            🧧 第十二課 (14字)
+          </button>
+        </div>
+
+        <!-- 關鍵字與注音即時搜尋框 -->
+        <div class="relative shrink-0 w-full sm:w-56">
+          <input id="dictSearchInput" type="text" oninput="renderDictionaryList(currentDictTab)" placeholder="🔍 搜尋生字、例詞或注音..." class="w-full pl-3.5 pr-8 py-1.5 rounded-xl border-2 border-stone-200 focus:border-teal-500 focus:outline-none text-xs sm:text-sm font-bold text-stone-700 bg-stone-50" />
+          <button onclick="clearDictSearch()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 text-xs font-black" title="清除搜尋">✕</button>
+        </div>
+      </div>
+
+      <!-- 辭典清單捲動區 -->
+      <div id="dictionaryContent" class="flex-1 overflow-y-auto pr-1 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- 動態渲染生字卡片 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示氣泡 (Toast) -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-stone-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg z-50 hidden">
+    提示訊息
+  </div>
+
+  <script>
+    /* =========================================================================
+     * 1. 課本第7～12課完整生字多義資料庫 (共87字)
+     * ========================================================================= */
+    const DICTIONARY_DATA = {
+      L7: [
+        { word: '橇', bopomofo: 'ㄑㄧㄠ', senses: ['在泥地上行走或雪地裡滑行的工具。'], examples: ['雪橇'] },
+        { word: '坡', bopomofo: 'ㄆㄛ', senses: ['地勢傾斜的地方。'], examples: ['山坡', '坡地'] },
+        { word: '野', bopomofo: 'ㄧㄝˇ', senses: ['① 郊外。', '② 野生而未經人工栽培或馴養的。', '③ 沒禮貌、不文雅。'], examples: ['原野', '野外', '野馬', '野鳥', '野蠻'] },
+        { word: '閉', bopomofo: 'ㄅㄧˋ', senses: ['① 關上、合上。與「開」相對。', '② 阻塞。'], examples: ['閉上', '關閉', '閉氣', '封閉'] },
+        { word: '航', bopomofo: 'ㄏㄤˊ', senses: ['船舶、飛機等的行進。'], examples: ['回航', '航行'] },
+        { word: '蔚', bopomofo: 'ㄨㄟˋ', senses: ['① 草木茂盛的樣子。', '② 盛大、擴大。'], examples: ['蔚蔚', '蔚為風氣'] },
+        { word: '鹹', bopomofo: 'ㄒㄧㄢˊ', senses: ['① 鹽的味道。', '② 含鹽分或鹽味的。'], examples: ['鹹味', '鹹菜', '鹹魚'] },
+        { word: '乘', bopomofo: 'ㄔㄥˊ', senses: ['① 搭坐。', '② 順應、趁、藉。', '③ 數學上的運算方法之一（即乘法）。'], examples: ['乘車', '搭乘', '乘機', '乘興', '四乘三'] },
+        { word: '欣', bopomofo: 'ㄒㄧㄣ', senses: ['喜悅、歡樂。'], examples: ['欣喜', '歡欣'] },
+        { word: '吸', bopomofo: 'ㄒㄧ', senses: ['① 用口或鼻將氣體引入體內。', '② 攝取、收納。'], examples: ['深呼吸', '吸氣', '吸收', '吸取'] },
+        { word: '深', bopomofo: 'ㄕㄣ', senses: ['① 很、非常。', '② 水面到底距離遠，引申指上下裡外的距離大，與「淺」相對。', '③ 奧妙、複雜、不容易了解。', '④ 時間久或晚。'], examples: ['深信', '深知', '深海', '深奧', '深秋', '深夜'] },
+        { word: '賞', bopomofo: 'ㄕㄤˇ', senses: ['① 感受事物的美好。', '② 獎賞的事物。', '③ 讚美、嘉許、看重。', '④ 把財物賜給有功的人。'], examples: ['欣賞', '賞月', '賞金', '討賞', '賞識', '讚賞', '獎賞', '賞罰'] },
+        { word: '瞞', bopomofo: 'ㄇㄢˊ', senses: ['欺騙、隱藏。'], examples: ['欺瞞', '隱瞞'] }
+      ],
+      L8: [
+        { word: '淨', bopomofo: 'ㄐㄧㄥˋ', senses: ['① 使清潔。', '② 清潔。', '③ 實際的。'], examples: ['淨灘', '淨手', '乾淨', '潔淨', '淨賺', '淨利'] },
+        { word: '志', bopomofo: 'ㄓˋ', senses: ['意向、抱負。'], examples: ['志願', '立志'] },
+        { word: '垃', bopomofo: 'ㄌㄜˋ', senses: ['各種廢棄物的統稱（與「圾」連用）。'], examples: ['垃圾', '垃圾場'] },
+        { word: '圾', bopomofo: 'ㄙㄜˋ', senses: ['各種廢棄物的統稱（與「垃」連用）。'], examples: ['垃圾', '垃圾場'] },
+        { word: '位', bopomofo: 'ㄨㄟˋ', senses: ['量詞。計算人數的單位，多含敬意。'], examples: ['十位客人'] },
+        { word: '護', bopomofo: 'ㄏㄨˋ', senses: ['① 防衛、保衛。', '② 醫療照顧。', '③ 包庇、遮掩。'], examples: ['愛護', '守護', '醫護', '看護', '庇護', '掩護'] },
+        { word: '應', bopomofo: 'ㄧㄥ', senses: ['表示推測之詞；理當。'], examples: ['應該'] },
+        { word: '寄', bopomofo: 'ㄐㄧˋ', senses: ['① 暫時依附。', '② 託付。', '③ 傳達言語、心意，或透過郵遞傳送書信、包裹。', '④ 臨時委託。'], examples: ['寄居蟹', '寄宿', '寄託', '寄信', '寄包裹', '寄賣', '寄存'] },
+        { word: '居', bopomofo: 'ㄐㄩ', senses: ['① 住。', '② 住所。'], examples: ['居住', '同居', '新居', '居所'] },
+        { word: '幕', bopomofo: 'ㄇㄨˋ', senses: ['垂掛的帳布。'], examples: ['簾幕'] },
+        { word: '杯', bopomofo: 'ㄅㄟ', senses: ['① 盛水、茶、酒等液體的器物。', '② 比賽優勝的杯狀獎品。'], examples: ['紙杯', '杯子', '獎杯'] },
+        { word: '殼', bopomofo: 'ㄎㄜˊ', senses: ['物體堅硬的外皮。'], examples: ['地殼', '外殼'] },
+        { word: '類', bopomofo: 'ㄌㄟˋ', senses: ['① 由許多相同或相似的人事物綜合歸屬成的種別。', '② 相像。'], examples: ['人類', '類型', '類似', '類同'] },
+        { word: '瓶', bopomofo: 'ㄆㄧㄥˊ', senses: ['泛指頸長、腹大，可用來裝液體的容器。'], examples: ['花瓶', '瓶口'] },
+        { word: '蓋', bopomofo: 'ㄍㄞˋ', senses: ['① 有覆蓋功能的東西。', '② 覆蓋、遮蔽。', '③ 加上去、加在上面。'], examples: ['瓶蓋', '遮蓋', '掩蓋', '蓋章'] }
+      ],
+      L9: [
+        { word: '挑', bopomofo: 'ㄊㄧㄠ', senses: ['① 激引、搬弄。', '② 撥弄、剔撥。'], examples: ['挑戰', '單挑', '挑火', '挑燈'] },
+        { word: '戰', bopomofo: 'ㄓㄢˋ', senses: ['① 打仗、爭鬥。', '② 與戰爭有關的。', '③ 姓。'], examples: ['戰鬥', '作戰', '戰法', '戰果', '戰小姐'] },
+        { word: '交', bopomofo: 'ㄐㄧㄠ', senses: ['① 相互往來。', '② 吩咐。', '③ 托付、付給。'], examples: ['交通', '交換', '交代', '交貨', '交卷'] },
+        { word: '隨', bopomofo: 'ㄙㄨㄟˊ', senses: ['① 跟從、順從。', '② 沿著、順著。'], examples: ['隨同', '追隨', '隨機', '隨緣'] },
+        { word: '導', bopomofo: 'ㄉㄠˇ', senses: ['① 帶領、指引。', '② 教育、啟發。', '③ 傳送。'], examples: ['導遊', '引導', '指導', '開導', '導電', '導熱'] },
+        { word: '鳳', bopomofo: 'ㄈㄥˋ', senses: ['指鳳凰，為傳說中的神鳥。通常單稱為「鳳」。'], examples: ['鳳凰'] },
+        { word: '投', bopomofo: 'ㄊㄡˊ', senses: ['① 照射。', '② 擲向特定目標。', '③ 寄出。'], examples: ['投影', '投射', '投球', '空投', '投書', '投稿'] },
+        { word: '繼', bopomofo: 'ㄐㄧˋ', senses: ['① 接續、接連。', '② 承續。', '③ 後續的。'], examples: ['繼續', '繼承', '繼位', '繼父', '繼母'] },
+        { word: '續', bopomofo: 'ㄒㄩˋ', senses: ['① 接連不斷或接在原來的之後。', '② 辦事的程序。'], examples: ['續杯', '連續', '手續'] },
+        { word: '岸', bopomofo: 'ㄢˋ', senses: ['① 水邊的陸地。', '② 莊嚴的樣子。', '③ 形容身高體壯的樣子。'], examples: ['岸邊', '海岸', '傲岸', '偉岸'] },
+        { word: '淺', bopomofo: 'ㄑㄧㄢˇ', senses: ['① 顏色淡。', '② 不深，與「深」相對。', '③ 稍微、少量。', '④ 簡明。'], examples: ['淺藍', '淺紅', '淺灘', '淺酌', '淺笑', '淺白'] },
+        { word: '沿', bopomofo: 'ㄧㄢˊ', senses: ['① 順著。', '② 靠近、鄰近。', '③ 因循、遵照舊樣。'], examples: ['沿路', '沿途', '沿海', '沿岸', '沿用', '沿襲'] },
+        { word: '踩', bopomofo: 'ㄘㄞˇ', senses: ['用腳在物體上面踐踏。'], examples: ['踩草皮', '踩高蹺'] },
+        { word: '疊', bopomofo: 'ㄉㄧㄝˊ', senses: ['① 一層一層向上堆積。', '② 重複。', '③ 摺。', '④ 計算重疊堆積物的單位。'], examples: ['疊羅漢', '堆疊', '重疊', '疊字', '疊衣服', '疊棉被', '一疊書', '兩疊文件'] },
+        { word: '般', bopomofo: 'ㄅㄢ', senses: ['種類；樣式。'], examples: ['那般'] }
+      ],
+      L10: [
+        { word: '婚', bopomofo: 'ㄏㄨㄣ', senses: ['二人正式結為夫妻。'], examples: ['婚禮', '訂婚'] },
+        { word: '飾', bopomofo: 'ㄕˋ', senses: ['① 供裝扮的物品。', '② 裝扮、打扮。', '③ 扮演。'], examples: ['服飾', '飾品', '裝飾', '修飾', '飾演'] },
+        { word: '郎', bopomofo: 'ㄌㄤˊ', senses: ['女子對丈夫或情人的稱呼。'], examples: ['郎君'] },
+        { word: '參', bopomofo: 'ㄘㄢ', senses: ['① 干預、加入。', '② 以相關的資料來幫助研究。', '③ 進見。'], examples: ['參加', '參與', '參考', '參照', '參見', '參拜'] },
+        { word: '響', bopomofo: 'ㄒㄧㄤˇ', senses: ['① 聲音。', '② 回應。', '③ 聲音宏大。'], examples: ['聲響', '巨響', '響應', '回響', '響亮'] },
+        { word: '代', bopomofo: 'ㄉㄞˋ', senses: ['① 替代、替換。', '② 量詞。用於計算輩分的單位。'], examples: ['代表', '取代', '隔代'] },
+        { word: '福', bopomofo: 'ㄈㄨˊ', senses: ['① 富貴壽考等令人感到滿意、幸運的事。', '② 幸運的、吉祥的。'], examples: ['祝福', '幸福', '福相', '福氣'] },
+        { word: '連', bopomofo: 'ㄌㄧㄢˊ', senses: ['① 接合。', '② 接續。'], examples: ['相連', '連接', '連續'] },
+        { word: '酒', bopomofo: 'ㄐㄧㄡˇ', senses: ['用米、麥或水果等製成的飲料，因含酒精會使人喝醉。'], examples: ['連杯酒', '米酒'] },
+        { word: '敬', bopomofo: 'ㄐㄧㄥˋ', senses: ['① 有禮貌的獻上。', '② 尊重。', '③ 慎重、恭謹。'], examples: ['敬酒', '敬茶', '尊敬', '敬仰', '敬贈', '敬賀'] },
+        { word: '藏', bopomofo: 'ㄘㄤˊ', senses: ['① 躲起來、隱避起來。', '② 收存。'], examples: ['藏新娘', '躲藏', '收藏', '藏書'] },
+        { word: '俗', bopomofo: 'ㄙㄨˊ', senses: ['① 風土民情。', '② 一般的、普通的、大眾化的。', '③ 平凡的、平庸的。'], examples: ['習俗', '風俗', '通俗', '俗套', '俗人'] },
+        { word: '惜', bopomofo: 'ㄒㄧ', senses: ['① 愛、憐。', '② 捨不得。', '③ 惋嘆、感到後悔。'], examples: ['珍惜', '惜福', '吝惜', '惜別', '可惜', '惋惜'] },
+        { word: '互', bopomofo: 'ㄏㄨˋ', senses: ['彼此。'], examples: ['互助', '互相'] },
+        { word: '精', bopomofo: 'ㄐㄧㄥ', senses: ['① 心神、意志。', '② 經由提煉而得的純淨物質。', '③ 細緻、細密。與「粗」相對。'], examples: ['精神', '精氣', '酒精', '香精', '精緻', '精細'] }
+      ],
+      L11: [
+        { word: '除', bopomofo: 'ㄔㄨˊ', senses: ['① 去掉。', '② 數學上的運算方法之一。即除法。'], examples: ['除去', '掃除', '六除以二'] },
+        { word: '嬸', bopomofo: 'ㄕㄣˇ', senses: ['① 用以稱叔父的妻子。', '② 用以稱丈夫的弟婦。'], examples: ['嬸嬸', '小嬸'] },
+        { word: '煙', bopomofo: 'ㄧㄢ', senses: ['① 東西燃燒時所產生的氣體。', '② 山川雲霧、水氣等。'], examples: ['濃煙', '黑煙', '山煙'] },
+        { word: '陣', bopomofo: 'ㄓㄣˋ', senses: ['① 量詞。計算事情或動作的單位。多與「一」連用。', '② 軍隊作戰時所布置的隊伍行列。'], examples: ['一陣風', '陣法', '對陣'] },
+        { word: '附', bopomofo: 'ㄈㄨˋ', senses: ['① 靠近、親近。', '② 黏著不分開。', '③ 應和。'], examples: ['附近', '附著', '黏附', '附和', '附議'] },
+        { word: '店', bopomofo: 'ㄉㄧㄢˋ', senses: ['① 陳列貨物等待出售的地方。'], examples: ['店家', '書店'] },
+        { word: '休', bopomofo: 'ㄒㄧㄡ', senses: ['① 歇息。', '② 停歇、終止。', '③ 辭退官職、工作。'], examples: ['午休', '休會', '休學', '退休'] },
+        { word: '息', bopomofo: 'ㄒㄧˊ', senses: ['① 停止活動，放鬆身心。', '② 呼吸時出入的氣流。', '③ 音訊、音信。'], examples: ['休息', '鼻息', '信息', '訊息'] },
+        { word: '修', bopomofo: 'ㄒㄧㄡ', senses: ['① 整治。', '② 裝扮、裝飾。', '③ 學習、研究。'], examples: ['修理', '整修', '修飾', '修容', '修業', '進修'] },
+        { word: '廠', bopomofo: 'ㄔㄤˇ', senses: ['① 占地寬廣，可以製造、修理或存放器物的場所。'], examples: ['修車廠', '工廠'] },
+        { word: '檢', bopomofo: 'ㄐㄧㄢˇ', senses: ['① 查驗。', '② 約束、節制。', '③ 揭發。'], examples: ['檢核', '篩檢', '檢點', '檢舉'] },
+        { word: '查', bopomofo: 'ㄔㄚˊ', senses: ['① 考察、考核。', '② 翻閱、檢尋。'], examples: ['檢查', '調查', '查書', '查字典'] },
+        { word: '拖', bopomofo: 'ㄊㄨㄛ', senses: ['① 牽拉，一般指拉著較重的物體。', '② 延遲擱置。'], examples: ['拖車', '拖延', '拖時間'] },
+        { word: '幸', bopomofo: 'ㄒㄧㄥˋ', senses: ['① 意外有所獲得而覺得高興。', '② 福分、好運。'], examples: ['幸好', '幸虧', '幸福', '榮幸'] },
+        { word: '零', bopomofo: 'ㄌㄧㄥˊ', senses: ['① 不成整數的。', '② 降下、落下。'], examples: ['零件', '零錢', '零落', '凋零'] }
+      ],
+      L12: [
+        { word: '團', bopomofo: 'ㄊㄨㄢˊ', senses: ['① 結合、聚集。', '② 圓球形的物體。'], examples: ['團圓', '團結', '紙團', '麵團'] },
+        { word: '剩', bopomofo: 'ㄕㄥˋ', senses: ['① 殘留。', '② 多出或殘餘的。'], examples: ['剩下', '剩餘', '剩飯', '剩菜'] },
+        { word: '默', bopomofo: 'ㄇㄛˋ', senses: ['① 不出聲、沉靜無聲。', '② 內心認可或允許卻不表現出來。'], examples: ['默默', '默許', '默認'] },
+        { word: '樓', bopomofo: 'ㄌㄡˊ', senses: ['① 樓房的一層。', '② 兩層或兩層以上的房屋。'], examples: ['一樓', '樓房', '大樓'] },
+        { word: '視', bopomofo: 'ㄕˋ', senses: ['① 看、查看。', '② 看待、對待。'], examples: ['視訊', '凝視', '忽視', '重視'] },
+        { word: '訊', bopomofo: 'ㄒㄩㄣˋ', senses: ['① 消息、信息。', '② 詢問。', '③ 審問。'], examples: ['資訊', '音訊', '訊問', '審訊', '偵訊'] },
+        { word: '叔', bopomofo: 'ㄕㄨˊ', senses: ['① 稱父親的弟弟。', '② 稱丈夫的弟弟。'], examples: ['叔叔', '叔父', '小叔'] },
+        { word: '鏡', bopomofo: 'ㄐㄧㄥˋ', senses: ['① 利用光學原理製成可矯正視力或做光學實驗用的器具。', '② 用來反映物體形象的器具。'], examples: ['鏡頭', '眼鏡', '鏡子', '銅鏡'] },
+        { word: '逗', bopomofo: 'ㄉㄡˋ', senses: ['① 引弄。', '② 停頓不前、停留。', '③ 標點符號的「，」號。'], examples: ['逗趣', '逗弄', '逗留', '逗號'] },
+        { word: '娃', bopomofo: 'ㄨㄚˊ', senses: ['稱嬰兒、小孩子。'], examples: ['娃娃', '男娃'] },
+        { word: '壓', bopomofo: 'ㄧㄚ', senses: ['① 由上往下施加力量。', '② 用武力或威勢制止、驅策他人。', '③ 壓力的簡稱。'], examples: ['壓垮', '鎮壓', '欺壓', '氣壓', '血壓'] },
+        { word: '錢', bopomofo: 'ㄑㄧㄢˊ', senses: ['① 貨幣。', '② 費用、款項。'], examples: ['壓歲錢', '錢幣', '車錢', '飯錢'] },
+        { word: '透', bopomofo: 'ㄊㄡˋ', senses: ['① 穿過。', '② 澈底而充分。', '③ 超過。'], examples: ['透過', '穿透', '熟透', '摸透', '透支'] },
+        { word: '握', bopomofo: 'ㄨㄛˋ', senses: ['① 用手掌執持或抓緊。', '② 掌管、控制。'], examples: ['握筆', '掌握', '把握'] }
+      ]
+    };
+
+    /* =========================================================================
+     * 2. 課文主題閱讀測驗文本 (第7～12課共六篇短文)
+     * ========================================================================= */
+    const PASSAGES = {
+      P7: {
+        title: '《雪地探險與賞月之旅》',
+        paragraphs: [
+          '去年深秋，爸爸帶著全家搭乘飛機航行到北方的小鎮度假。一走出機場，我們先深呼吸一口冰涼的新鮮空氣，每個人的臉上都露出欣喜的表情。',
+          '第二天早上，我們坐上木頭做的雪橇，沿著白雪覆蓋的山坡往下滑。兩旁的原野上樹木長得十分蔚蔚茂密，偶爾還能看見幾隻不怕生的野鳥停在樹枝上。中午，媽媽拿出預先準備的鹹魚飯糰，大家吃得津津有味。',
+          '到了深夜，天空一片晴朗，爸爸邀請大家到屋外賞月。我怕冷，緊緊閉上眼睛縮在毛毯裡，不敢隱瞞自己其實很想睡覺的心情。爸爸笑著摸摸我的頭，說要把「最佳勇氣獎賞」頒給我，讓我聽了立刻精神百倍！'
+        ]
+      },
+      P8: {
+        title: '《海邊淨灘與寄居蟹的家》',
+        paragraphs: [
+          '這個週末，學校號召了三十位志願服務的小小環保兵，一起到海邊參加淨灘活動。出發前，老師提醒大家要互相愛護與守護彼此的安全，並且應該隨時補充水分。',
+          '來到沙灘上，我們發現許多被海浪沖上岸的垃圾，包括塑膠杯、寶特瓶和五顏六色的瓶蓋。我們分工合作，把不同種類的廢棄物分類裝進袋子裡。就在這時，小美驚呼一聲：「快看！這隻寄居蟹沒有美麗的外殼，竟然把一個破掉的塑膠瓶蓋當成自己的居所！」',
+          '這件事讓我們深刻體會到，如果人類隨手亂丟垃圾，就會破壞海洋動物的棲息地。回家後，我立志要減少使用一次性的杯子和瓶子，用行動保護地球。'
+        ]
+      },
+      P9: {
+        title: '《鳳凰山沿途的導覽挑戰》',
+        paragraphs: [
+          '這學期學校舉辦了「小小導遊挑戰賽」，我與好朋友阿凱決定組隊參加。我們事先抱著一疊厚厚的資料書，仔細研究鳳凰山步道的自然生態，準備在比賽時為評審做最精采的解說。',
+          '比賽當天，我們沿著清澈的溪岸往上走。阿凱指著淺灘裡的小魚，用淺白生動的語氣介紹牠們的習性；接著我接力帶領大家欣賞山壁上層層重疊的岩石奇景。',
+          '雖然走到山頂時大家已經滿頭大汗，但我們仍然互相鼓勵、繼續前進。最後，我們順利完成所有關卡手續，獲得評審老師的一致讚賞！'
+        ]
+      },
+      P10: {
+        title: '《部落裡的熱鬧婚禮習俗》',
+        paragraphs: [
+          '上個週末，我們全家受邀參加表哥在部落舉辦的傳統婚禮。一走進會場，就看見大家穿著色彩繽紛的傳統服飾，臉上洋溢著幸福的笑容，現場充滿了歡樂的聲響。',
+          '婚禮中最有趣的風俗是「藏新娘」。新郎必須在親友的歡呼聲中，通過一道道考驗，才能順利找到新娘。接著，新人雙手捧著木製的連杯，一起喝下香甜的米酒，代表兩人從此互相扶持、同心協力。',
+          '我們也走上前向新人敬茶、敬賀，並把這份難得的喜悅收藏在心裡。透過參與這場婚禮，我學會了尊重與珍惜不同族群的美好文化。'
+        ]
+      },
+      P11: {
+        title: '《修車廠裡的驚險午後》',
+        paragraphs: [
+          '星期六下午，我跟著爸爸到附近的修車廠探望叔叔和嬸嬸。這家占地寬廣的修車廠裡停滿了等待保養的車子，叔叔正忙著替客人更換老舊的汽車零件。',
+          '突然間，屋外刮起一陣強風，一輛剛開進店門口的轎車引擎蓋竟然冒出陣陣黑煙！叔叔見狀，立刻請大家往後退，自己則熟練地打開引擎蓋仔細檢查。幸虧發現得早，只是冷卻水管鬆脫，沒有造成更嚴重的故障。',
+          '叔叔一刻也不拖延，馬上動手整修，沒多久就把車子修理好了；接著他又開著拖車，去把路邊拋錨的車輛拉回廠裡。看著叔叔忙碌卻認真的背影，我心想：等叔叔下班退休後，我一定要像他一樣做個熱心助人的人！'
+        ]
+      },
+      P12: {
+        title: '《透過視訊和叔叔團圓》',
+        paragraphs: [
+          '今年過年時，在國外工作的叔叔因為工作忙碌，無法回到我們住的大樓一起吃年夜飯。除夕夜當天，媽媽吃完飯後把剩下的飯菜收進冰箱，接著拿出平板電腦，準備和叔叔視訊通話。',
+          '畫面一接通，叔叔和嬸嬸就出現在鏡頭裡，嬸嬸懷裡還抱著剛出生不久的小男娃。我開心地對著螢幕做鬼臉逗弄小娃娃，逗得他哈哈大笑，連平時默默不愛說話的爺爺也露出了慈祥的笑容。',
+          '叔叔笑著說，他已經請爸爸幫我準備好紅包和壓歲錢，還鼓勵我要好好握筆練字、把握時間多閱讀。雖然我們相隔千里，但透過科技的資訊傳遞，全家人依然在雲端上溫馨團圓了！'
+        ]
+      }
+    };
+
+    /* =========================================================================
+     * 3. 104題「學力測驗素養題庫」 (涵蓋第7～12課)
+     * ========================================================================= */
+    const QUESTION_BANK = [
+      // ----------------- 第7課專練 (16題) -----------------
+      {
+        id: 1,
+        lesson: 'L7',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「深」有①很、非常 ②水面到底距離遠 ③奧妙、不容易了解 ④時間久或晚 的意思。\n下列哪一個選項中的「深」字，是「奧妙、不容易了解」的意思？',
+        options: [
+          '這本科學故事書的內容太「深」奧了，我讀了好幾遍才懂。',
+          '夏天的夜晚，爸爸常常工作到「深」夜才回家休息。',
+          '這座游泳池的「深」水區超過兩公尺，小朋友不可以靠近。',
+          '我「深」信只要每天努力練習，一定能把字寫得更漂亮。'
+        ],
+        answer: 0,
+        explanation: '「深奧」是指道理高深、不容易理解，符合第③種解釋。②「深夜」是時間晚；③「深水區」是距離遠；④「深信」是很相信的意思。'
+      },
+      {
+        id: 2,
+        lesson: 'L7',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「中秋節晚上，全家人一起坐在院子裡吃月餅、『賞』月亮。」\n下列哪一個選項中的「賞」字，意思和上面句子的「賞」字最接近？',
+        options: [
+          '哥哥參加演講比賽獲得第一名，拿到一筆豐厚的「賞」金。',
+          '春天到了，許多遊客喜歡到陽明山欣「賞」美麗的櫻花。',
+          '老師非常讚「賞」小華主動幫助同學打掃教室的行為。',
+          '國王決定把珍貴的寶物「賞」賜給保衛國家的將軍。'
+        ],
+        answer: 1,
+        explanation: '題幹中的「賞月亮」是感受事物美好的意思，和「欣賞櫻花」的「賞」意思完全相同！①是獎賞的事物；③是讚美嘉許；④是賜給有功的人。'
+      },
+      {
+        id: 3,
+        lesson: 'L7',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「乘」有①搭坐 ②順應、趁、藉 ③數學上的運算方法之一 的意思。\n下列哪一個選項中的「乘」字，是「順應、趁、藉」的意思？',
+        options: [
+          '我們全家昨天搭「乘」高鐵去高雄外婆家玩。',
+          '數學課時，老師教我們如何計算「四乘三」的應用題。',
+          '貓咪「乘」著主人沒注意的時候，偷偷溜進了廚房。',
+          '請各位「乘」客排好隊，依序刷卡上車。'
+        ],
+        answer: 2,
+        explanation: '「乘著主人沒注意」就是「趁著」主人沒注意的意思，屬於第②種解釋。①和④的「搭乘、乘客」都是坐車的意思；②則是數學乘法。'
+      },
+      {
+        id: 4,
+        lesson: 'L7',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「我們到郊外的原『野』露營，呼吸新鮮空氣。」\n下列哪一個選項中的「野」字，意思和上面句子中的「野」不同？',
+        options: [
+          '假日的時候，爸爸常帶我們去「野」外觀察昆蟲。',
+          '一望無際的綠「野」上，有許多牛羊正在低頭吃草。',
+          '在圖書館裡大聲喧嘩是很「野」蠻、沒禮貌的行為。',
+          '這片荒「野」經過大家的努力，變成了一座美麗的公園。'
+        ],
+        answer: 2,
+        explanation: '題幹的「原野」以及①「野外」、②「綠野」、④「荒野」都是指郊外空曠的地方；只有③「野蠻」是指沒禮貌、不文雅的意思喔！'
+      },
+      {
+        id: 5,
+        lesson: 'L7',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「我們搭（　）公車去郊遊，大家（　）喜的唱著歌，把所有的煩惱都拋在腦後。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '乘 ／ 欣',
+          '剩 ／ 辛',
+          '乘 ／ 辛',
+          '剩 ／ 欣'
+        ],
+        answer: 0,
+        explanation: '搭坐交通工具要用「乘」（搭乘）；心情高興喜悅要用「欣」（欣喜），所以正確順序是「乘／欣」。'
+      },
+      {
+        id: 6,
+        lesson: 'L7',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第2題型',
+        stem: '下列哪一個選項「」內的字讀音完全相同？',
+        options: [
+          '在雪地裡坐著雪「橇」滑下山「坡」，真是太刺激了。',
+          '我們「乘」著船在海上「航」行，欣賞美麗的風景。',
+          '小鳥在「蔚」藍的天空中飛翔，感到無比安「慰」。',
+          '媽媽做的「鹹」魚雖然很香，但口「感」稍微有點重。'
+        ],
+        answer: 2,
+        explanation: '選項③的「蔚（ㄨㄟˋ）」藍和安「慰（ㄨㄟˋ）」讀音完全相同！①橇(ㄑㄧㄠ)/坡(ㄆㄛ)；②乘(ㄔㄥˊ)/航(ㄏㄤˊ)；④鹹(ㄒㄧㄢˊ)/感(ㄍㄢˇ)。'
+      },
+      {
+        id: 7,
+        lesson: 'L7',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第3題型',
+        stem: '「這道湯裡放了太多鹽巴，喝起來太（　）了，讓人忍不住一直喝水。」\n（　）內應該填入哪一個國字？',
+        options: [
+          '咸',
+          '鹹',
+          '減',
+          '喊'
+        ],
+        answer: 1,
+        explanation: '表示鹽巴的味道、含鹽分高的字，左邊是「鹵」字旁，寫作「鹹」（鹹味、鹹菜）。「減」是減少，「喊」是大聲叫。'
+      },
+      {
+        id: 8,
+        lesson: 'L7',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第4題型',
+        stem: '「在圖書館裡閱讀風氣非常興盛，大家每天下課都會主動去借書來看。」\n這個情境最適合用下列哪一個課本語詞來形容？',
+        options: [
+          '蔚為風氣',
+          '欺瞞隱瞞',
+          '封閉阻塞',
+          '野蠻粗魯'
+        ],
+        answer: 0,
+        explanation: '「蔚為風氣」是指一件好的事情盛大流行起來，大家爭相效法，最適合形容全校熱愛閱讀的風氣！'
+      },
+      {
+        id: 9,
+        lesson: 'L7',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第15題型',
+        stem: '「做錯事情時，我們應該勇敢向師長認錯，絕對不可以（　）事實。」\n（　）中最適合填入下列哪一個語詞？',
+        options: [
+          '欣賞',
+          '隱瞞',
+          '搭乘',
+          '航行'
+        ],
+        answer: 1,
+        explanation: '「隱瞞」是把事情隱藏起來不讓人知道的意思，符合做錯事不敢說出來的語境。'
+      },
+      {
+        id: 10,
+        lesson: 'L7',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第5題型',
+        stem: '課本生字中有許多意思相反的「反義詞」，下列哪一組配對是正確的？',
+        options: [
+          '「閉」上眼睛 ↔ 「合」上眼睛',
+          '「欣」喜若狂 ↔ 「歡」欣鼓舞',
+          '「深」不可測 ↔ 「淺」顯易懂',
+          '「隱」瞞事實 ↔ 「欺」瞞師長'
+        ],
+        answer: 2,
+        explanation: '課本第7課解釋提到「深」與「淺」相對（深奧↔淺顯，深水↔淺水）。其他三個選項都是意思相近的「近義詞」。'
+      },
+      {
+        id: 11,
+        lesson: 'L7',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第7題型',
+        stem: '「北風吹落了山坡上的枯葉。」\n下列哪一句的意思與上面的句子「不同」？',
+        options: [
+          '北風把山坡上的枯葉吹落了。',
+          '山坡上的枯葉被北風吹落了。',
+          '山坡上的枯葉讓北風吹落了。',
+          '山坡上的枯葉把北風吹落了。'
+        ],
+        answer: 3,
+        explanation: '主動發出動作的是「北風」，承受動作的是「枯葉」。選項④變成「枯葉把北風吹落」，主詞和受詞顛倒，意思完全不同！'
+      },
+      {
+        id: 12,
+        lesson: 'L7',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第10題型',
+        stem: '把沒有生命的事物當作人來寫，叫做「擬人法」。下列哪一個運用了課本生字的句子使用了「擬人法」？',
+        options: [
+          '圓圓的月亮高掛在深夜的天空中，像一個大白玉盤。',
+          '山坡上的小樹挺直了腰桿，開心地深呼吸著清晨的空氣。',
+          '我們搭乘白色的雪橇，快速地從高高的雪坡滑下來。',
+          '這道鹹魚料理的味道非常道地，讓爸爸讚不絕口。'
+        ],
+        answer: 1,
+        explanation: '小樹本來不會「挺直腰桿」，也不會像人一樣「開心地深呼吸」，把小樹當作人來描寫就是「擬人法」！（選項①用的是譬喻法）。'
+      },
+      {
+        id: 13,
+        lesson: 'L7',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第18題型',
+        stem: '下列哪一個句子「」中不適合填入「深呼吸」？',
+        options: [
+          '上台演講前，我先做了一個「深呼吸」，讓緊張的心情平靜下來。',
+          '早晨來到空氣清新的森林裡，大家忍不住大口「深呼吸」。',
+          '游泳潛入水底時，我們必須在水裡大口「深呼吸」，才不會嗆到。',
+          '跑步跑到氣喘吁吁時，教練提醒我們慢慢「深呼吸」調整節奏。'
+        ],
+        answer: 2,
+        explanation: '「深呼吸」是用口或鼻將氣體引入體內，人在水底時不能呼吸，應該要「閉氣」才對喔！'
+      },
+      {
+        id: 14,
+        lesson: 'L7',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第22題型',
+        passageId: 'P7',
+        stem: '根據《雪地探險與賞月之旅》這篇文章，作者一家人沒有在北方小鎮做哪一件事？',
+        options: [
+          '坐著木頭雪橇從山坡往下滑。',
+          '在野外親自捕捉野鳥帶回家養。',
+          '中午品嘗媽媽準備的鹹魚飯糰。',
+          '深夜時和爸爸一起到屋外賞月。'
+        ],
+        answer: 1,
+        explanation: '文章第二段提到「偶爾還能看見幾隻不怕生的野鳥停在樹枝上」，並沒有捕捉野鳥回家養喔！'
+      },
+      {
+        id: 15,
+        lesson: 'L7',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第24題型',
+        passageId: 'P7',
+        stem: '文章最後一段中，爸爸為什麼說要把「最佳勇氣獎賞」頒給作者？',
+        options: [
+          '因為作者自己一個人走過危險的荒野。',
+          '因為作者雖然很冷又想睡覺，但還是坦白說出心情並陪爸爸賞月。',
+          '因為作者在滑雪橇比賽中獲得了第一名。',
+          '因為作者一口氣吃完了所有的鹹魚飯糰。'
+        ],
+        answer: 1,
+        explanation: '從第三段「我怕冷，緊緊閉上眼睛縮在毛毯裡，不敢隱瞞自己其實很想睡覺的心情」可以看出，爸爸欣賞作者的坦白與陪伴！'
+      },
+      {
+        id: 16,
+        lesson: 'L7',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第27題型',
+        passageId: 'P7',
+        stem: '讀完《雪地探險與賞月之旅》後，下列哪一個選項最能代表這趟旅行帶給作者的感受？',
+        options: [
+          '天氣太冷了，以後再也不想去北方度假。',
+          '雪橇非常危險，小朋友絕對不可以搭乘。',
+          '充滿新奇體驗與家人溫暖陪伴的快樂回憶。',
+          '北方小鎮的食物太鹹了，讓人吃不習慣。'
+        ],
+        answer: 2,
+        explanation: '整篇文章從一開始的「欣喜」、滑雪橇的趣味、吃飯糰的「津津有味」到最後爸爸鼓勵讓作者「精神百倍」，都充滿了溫暖與快樂的回憶。'
+      },
+
+      // ----------------- 第8課專練 (16題) -----------------
+      {
+        id: 17,
+        lesson: 'L8',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「護」有①防衛、保衛 ②醫療照顧 ③包庇、遮掩 的意思。\n下列哪一個選項中的「護」字，是「醫療照顧」的意思？',
+        options: [
+          '我們每個人都應該愛「護」地球上的動植物。',
+          '哥哥生病住院時，多虧了醫「護」人員細心的照顧。',
+          '做錯事情要勇敢承認，不可以互相包庇、掩「護」。',
+          '警察叔叔每天辛苦巡邏，守「護」社區的安全。'
+        ],
+        answer: 1,
+        explanation: '「醫護人員」是指醫生與護理師，提供醫療照顧，符合第②種解釋。①和④是保衛；③「掩護」則是遮掩包庇的意思。'
+      },
+      {
+        id: 18,
+        lesson: 'L8',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「他把這份重要的文件『寄』託給最信任的好朋友保管。」\n下列哪一個選項中的「寄」字，意思和上面句子最接近？',
+        options: [
+          '聖誕節快到了，我寫了一張卡片「寄」給遠方的表妹。',
+          '這間店提供行李「寄」存服務，方便遊客輕鬆逛街。',
+          '爸爸出差這幾天，小狗暫時「寄」宿在叔叔家。',
+          '寄居蟹會尋找合適的貝殼，當作自己「寄」居的家。'
+        ],
+        answer: 1,
+        explanation: '題幹的「寄託」是把事物交給別人保管；②「寄存」也是暫時委託別人保管，意思最接近！①是郵寄信件；③和④都是暫時依附居住。'
+      },
+      {
+        id: 19,
+        lesson: 'L8',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「淨」有①使清潔 ②清潔 ③實際的 的意思。\n下列哪一個選項中的「淨」字，是「使清潔」的動作意思？',
+        options: [
+          '每天早上，值日生都會把教室的窗戶擦得十分乾「淨」。',
+          '這個月扣除所有成本後，店裡一共「淨」賺了三萬元。',
+          '週末我們全班一起到海邊參加「淨」灘活動，撿了許多垃圾。',
+          '雨過天晴後，藍天白雲看起來特別潔「淨」明亮。'
+        ],
+        answer: 2,
+        explanation: '「淨灘」是指清理海灘、使海灘變得清潔的動作，符合第①種解釋。①「乾淨」和④「潔淨」是形容清潔的狀態；②「淨賺」則是實際賺得的意思。'
+      },
+      {
+        id: 20,
+        lesson: 'L8',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「老師拿出印泥，在我的聯絡簿上『蓋』了一個好寶寶印章。」\n下列哪一個選項中的「蓋」字，意思和上面句子相同？',
+        options: [
+          '喝完水後，記得把水壺的「蓋」子旋緊，才不會漏水。',
+          '冬天寒流來襲時，睡覺一定要「蓋」好厚棉被才不會著涼。',
+          '借書證辦好之後，館員在卡片上「蓋」章確認。',
+          '這棟大樓的屋頂上「蓋」了一座漂亮的空中花園。'
+        ],
+        answer: 2,
+        explanation: '題幹的「蓋印章」和③「蓋章」都是把印記加上去、印在上面的意思！①「蓋子」是名詞；②是覆蓋遮蔽；④是建造房屋。'
+      },
+      {
+        id: 21,
+        lesson: 'L8',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「圖書館裡非常安（　），而且桌面整理得很乾（　），大家都很喜歡在這裡看書。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '淨 ／ 靜',
+          '靜 ／ 淨',
+          '靜 ／ 靜',
+          '淨 ／ 淨'
+        ],
+        answer: 1,
+        explanation: '沒有聲音、不出聲要用青部的「靜」（安靜）；清潔沒有髒汙要用三點水的「淨」（乾淨）。所以順序是「靜／淨」。'
+      },
+      {
+        id: 22,
+        lesson: 'L8',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「小華立（　）長大後要當一名動物醫生，現在他每天都（　）力學習自然科學。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '至 ／ 志',
+          '志 ／ 至',
+          '志 ／ 努',
+          '至 ／ 努'
+        ],
+        answer: 2,
+        explanation: '心裡的抱負與理想是「志」（立志、志願）；用力、盡力則是「努」（努力）。'
+      },
+      {
+        id: 23,
+        lesson: 'L8',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第3題型',
+        stem: '「媽媽把剛買回來的鮮花，小心翼翼的插在客廳的瓷（　）裡。」\n（　）內應該填入哪一個國字？',
+        options: [
+          '平',
+          '評',
+          '瓶',
+          '屏'
+        ],
+        answer: 2,
+        explanation: '右邊是「瓦」部的「瓶」，是指頸長、腹大用來裝液體或插花的容器（花瓶、瓶口）。'
+      },
+      {
+        id: 24,
+        lesson: 'L8',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第2題型',
+        stem: '下列哪一個選項「」內的字，字形和讀音都完全正確？',
+        options: [
+          '在海邊亂丟「垃（ㄌㄚˋ）圾（ㄙㄜˋ）」會汙染海洋環境。',
+          '寄居蟹背著堅硬的外「殼（ㄎㄜˊ）」，在沙灘上慢慢爬行。',
+          '舞台上的紅色布「幕（ㄇㄛˋ）」緩緩拉開，表演正式開始。',
+          '我們「應（ㄧㄥˋ）」該每天早睡早起，身體才會健康。'
+        ],
+        answer: 1,
+        explanation: 'B選項「殼（ㄎㄜˊ）」完全正確！A選項「垃」在國語辭典標準音讀「ㄌㄜˋ」；C選項「幕」讀「ㄇㄨˋ」；D選項「應該」的「應」讀第一聲「ㄧㄥ」。'
+      },
+      {
+        id: 25,
+        lesson: 'L8',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第18題型',
+        stem: '下列哪一個句子「」中不適合填入「掩護」？',
+        options: [
+          '在玩躲避球時，隊友互相「掩護」，成功躲過了對手的攻擊。',
+          '大樹茂密的枝葉為小鳥提供了最好的「掩護」，讓老鷹找不到牠們。',
+          '他為了幫好朋友「掩護」作弊的行為，竟然對老師說謊。',
+          '我們每天都要刷牙洗臉，好好「掩護」自己的牙齒健康。'
+        ],
+        answer: 3,
+        explanation: '「掩護」有遮蔽、包庇的意思；保護牙齒健康應該要用「愛護」或「保護」，不能用「掩護」喔！'
+      },
+      {
+        id: 26,
+        lesson: 'L8',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第15題型',
+        stem: '「這隻無家可歸的小寄居蟹，只好暫時（　）在一個破掉的塑膠瓶蓋裡。」\n（　）中最適合填入下列哪一個語詞？',
+        options: [
+          '寄居',
+          '寄信',
+          '寄賣',
+          '寄託'
+        ],
+        answer: 0,
+        explanation: '「寄居」是指暫時依附在某個地方居住，符合寄居蟹借住貝殼或瓶蓋的情境。'
+      },
+      {
+        id: 27,
+        lesson: 'L8',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第9題型',
+        stem: '「位」是計算人數的量詞，而且多半含有「敬意」。下列哪一個句子最適合使用「位」作為量詞？',
+        options: [
+          '今天餐廳裡來了十（　）貴賓，我們要熱情地招待他們。',
+          '動物園裡有五（　）可愛的小企鵝正在排隊走路。',
+          '我在沙灘上撿到了三（　）美麗的貝殼。',
+          '書桌上放著兩（　）裝滿溫開水的玻璃杯。'
+        ],
+        answer: 0,
+        explanation: '「位」只能用來計算「人」，而且帶有禮貌與尊敬的意思（例如：十位客人、一位老師）。動物或物品不可以用「位」計算。'
+      },
+      {
+        id: 28,
+        lesson: 'L8',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第17題型',
+        stem: '「妹妹把藍色的瓶蓋蓋在了水瓶上。」\n下列哪一個選項和上述句子中的狀況「不相符」？',
+        options: [
+          '水瓶被藍色的瓶蓋蓋住了。',
+          '藍色的瓶蓋蓋住了水瓶。',
+          '水瓶把藍色的瓶蓋蓋住了。',
+          '藍色的瓶蓋被妹妹蓋在水瓶上。'
+        ],
+        answer: 2,
+        explanation: '是「瓶蓋」蓋住「水瓶」，所以「水瓶被瓶蓋蓋住」才對；選項③說「水瓶把瓶蓋蓋住了」剛好顛倒了，所以不相符！'
+      },
+      {
+        id: 29,
+        lesson: 'L8',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第8題型',
+        stem: '「應」在課本中有「表示推測之詞」的意思（例如：應該）。下列哪一個句子中的「應該」也是表示「推測」的語氣？',
+        options: [
+          '身為小學生，我們「應該」每天準時完成老師交代的功課。',
+          '看天空烏雲密布的樣子，等一下「應該」會下起大雨。',
+          '在公共場所說話時，大家「應該」放低音量才不會吵到別人。',
+          '遇到長輩和老師時，我們「應該」主動微笑問好。'
+        ],
+        answer: 1,
+        explanation: '①、③、④的「應該」都是表示「理當如此、必須做到」；只有②是根據烏雲密布來「推測」等一下可能會下雨！'
+      },
+      {
+        id: 30,
+        lesson: 'L8',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第23題型',
+        passageId: 'P8',
+        stem: '在《海邊淨灘與寄居蟹的家》中，小美在沙灘上看到了什麼令人難過的畫面？',
+        options: [
+          '有遊客在沙灘上把塑膠瓶蓋當作飛盤亂丟。',
+          '一隻寄居蟹沒有貝殼，只好把破掉的塑膠瓶蓋當作居所。',
+          '海浪把大家裝滿垃圾的袋子全都沖進大海裡。',
+          '有三十位同學在海邊中暑，需要醫護人員照顧。'
+        ],
+        answer: 1,
+        explanation: '文章第二段明確寫道：「這隻寄居蟹沒有美麗的外殼，竟然把一個破掉的塑膠瓶蓋當成自己的居所！」'
+      },
+      {
+        id: 31,
+        lesson: 'L8',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第28題型',
+        passageId: 'P8',
+        stem: '淨灘活動結束回家後，作者立下了什麼志願？',
+        options: [
+          '以後每個週末都要去海邊抓寄居蟹回家照顧。',
+          '要把家裡所有的玻璃杯和花瓶都丟進垃圾桶。',
+          '減少使用一次性的杯子和瓶子，用行動保護地球。',
+          '再也不要去海邊玩水，以免製造更多垃圾。'
+        ],
+        answer: 2,
+        explanation: '文章最後一句提到：「回家後，我立志要減少使用一次性的杯子和瓶子，用行動保護地球。」'
+      },
+      {
+        id: 32,
+        lesson: 'L8',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第20題型',
+        passageId: 'P8',
+        stem: '這篇文章主要想告訴我們什麼道理？',
+        options: [
+          '塑膠瓶蓋五顏六色，很適合拿來裝飾沙灘。',
+          '寄居蟹喜歡住在塑膠瓶蓋裡，比住貝殼更堅固。',
+          '人類隨手丟棄垃圾會傷害海洋生物，我們應該減少塑膠垃圾、愛護環境。',
+          '淨灘活動非常辛苦，只要大人參加就可以了。'
+        ],
+        answer: 2,
+        explanation: '這題仿照學力測驗第20題的環保主旨題，透過寄居蟹住進塑膠瓶蓋的故事，提醒大家減少垃圾、守護海洋生態。'
+      },
+
+      // ----------------- 第9課專練 (18題) -----------------
+      {
+        id: 33,
+        lesson: 'L9',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「導」有①帶領、指引 ②教育、啟發 ③傳送 的意思。\n下列哪一個選項中的「導」字，是「傳送」的意思？',
+        options: [
+          '博物館的「導」覽員親切地帶領大家認識古蹟的歷史。',
+          '金屬是非常容易「導」電和「導」熱的材料。',
+          '每當我遇到寫作困難時，老師總會耐心地指「導」我。',
+          '警察叔叔站在十字路口，辛苦地引「導」車輛通行。'
+        ],
+        answer: 1,
+        explanation: '「導電、導熱」是指傳送電力與熱能，符合第③種解釋。①和④是帶領指引；②「指導」是教育啟發的意思。'
+      },
+      {
+        id: 34,
+        lesson: 'L9',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「投」有①照射 ②擲向特定目標 ③寄出 的意思。\n下列哪一個選項中的「投」字，是「寄出」的意思？',
+        options: [
+          '哥哥寫了一篇關於環保的文章，準備「投」稿到兒童日報。',
+          '陽光穿過樹葉的縫隙，「投」射在草地上形成美麗的光影。',
+          '小華在籃球場上練習「投」球，希望能為班上贏得勝利。',
+          '救難隊員將食物和飲用水從直升機「空投」到災區。'
+        ],
+        answer: 0,
+        explanation: '「投稿」是指把寫好的作品寄出給報社或雜誌社，符合第③種解釋。②「投射」是照射；③「投球」與④「空投」則是擲向目標的意思。'
+      },
+      {
+        id: 35,
+        lesson: 'L9',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「媽媽教我把洗好曬乾的衣服一件一件『疊』整齊，放進衣櫃裡。」\n下列哪一個選項中的「疊」字，意思和上面句子相同？',
+        options: [
+          '運動會表演時，大哥哥們一起「疊」羅漢，贏得全場掌聲。',
+          '老師的辦公桌上放著一「疊」厚厚的國語習作。',
+          '每天早上起床後，我都會自己把棉被「疊」好。',
+          '這兩張圖卡的形狀完全重「疊」在一起了。'
+        ],
+        answer: 2,
+        explanation: '題幹的「疊衣服」和③「疊棉被」都是「摺」的意思！①「疊羅漢」是向上堆積；②「一疊習作」是量詞；④「重疊」是重複的意思。'
+      },
+      {
+        id: 36,
+        lesson: 'L9',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「淺」有①顏色淡 ②不深 ③稍微、少量 ④簡明 的意思。\n下列哪一個選項中的「淺」字，是「簡明、容易了解」的意思？',
+        options: [
+          '這條小溪的水很「淺」，可以清楚看見水底的小石頭。',
+          '妹妹最喜歡穿那件「淺」藍色的連身洋裝。',
+          '爺爺用「淺」白的故事，向我們說明做人處事的道理。',
+          '爸爸在宴會上只「淺」酌了一小口果汁，沒有多喝。'
+        ],
+        answer: 2,
+        explanation: '「淺白」是指文字或語言簡明易懂，符合第④種解釋。①「水很淺」是不深；②「淺藍色」是顏色淡；④「淺酌」是少量的意思。'
+      },
+      {
+        id: 37,
+        lesson: 'L9',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「古時候沒有電燈，書生常常在夜晚『挑』燈夜讀。」\n下列哪一個選項中的「挑」字，意思和上面句子最接近？',
+        options: [
+          '妹妹不喜歡吃青椒，每次吃飯都會把青椒「挑」出來。',
+          '他故意在同學之間「挑」撥離間，害大家差點吵架。',
+          '露營時，爸爸用木棍輕輕「挑」起營火，讓火燒得更旺。',
+          '這座高山非常陡峭，對登山隊員來說是一大「挑」戰。'
+        ],
+        answer: 2,
+        explanation: '「挑燈」是指把燈芯撥高讓燈火更亮，和③用木棍「挑火」（撥弄、剔撥）意思相同！①是挑選；②是搬弄是非；④是激引競爭。'
+      },
+      {
+        id: 38,
+        lesson: 'L9',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「我們『隨』著導覽員的腳步，一起走進神祕的鐘乳石洞。」\n下列哪一個選項中的「隨」字，意思和上面句子最接近？',
+        options: [
+          '在公共場合不可以「隨」地亂丟垃圾。',
+          '小狗總是喜歡緊緊追「隨」在主人身後散步。',
+          '老師請大家在教室裡「隨」意找個位子坐下。',
+          '這道題目很簡單，我「隨」手一算就得出答案了。'
+        ],
+        answer: 1,
+        explanation: '題幹的「隨著導覽員」和②「追隨在主人身後」都是「跟從、順從」的意思！①、③、④都是「任憑、順便」的意思。'
+      },
+      {
+        id: 39,
+        lesson: 'L9',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「雖然這次賽跑沒有得名，但小華不氣餒，決定（　）續努力練習，並（　）算每天跑步的時間。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '計 ／ 繼',
+          '繼 ／ 計',
+          '繼 ／ 繼',
+          '計 ／ 計'
+        ],
+        answer: 1,
+        explanation: '接連不斷、接在後面做下去要用絲部的「繼」（繼續）；計算數字或時間要用言部的「計」（計算）。'
+      },
+      {
+        id: 40,
+        lesson: 'L9',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「我們（　）著海岸線散步，海風輕輕吹過，連平時（　）肅的爸爸也露出了微笑。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '嚴 ／ 沿',
+          '沿 ／ 嚴',
+          '沿 ／ 沿',
+          '嚴 ／ 嚴'
+        ],
+        answer: 1,
+        explanation: '順著、靠近水邊或道路要用三點水的「沿」（沿著、沿岸）；認真不隨便則是「嚴」（嚴肅）。'
+      },
+      {
+        id: 41,
+        lesson: 'L9',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第3題型',
+        stem: '「陽光灑在清澈的（　）灘上，小魚和螃蟹在水裡快樂地游來游去。」\n（　）內應該填入哪一個國字？',
+        options: [
+          '錢',
+          '線',
+          '淺',
+          '殘'
+        ],
+        answer: 2,
+        explanation: '水不深的地方是水部的「淺」（淺灘、深淺）。「錢」是金錢，「線」是毛線。'
+      },
+      {
+        id: 42,
+        lesson: 'L9',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第5題型',
+        stem: '課本第九課與第七課的生字中，藏著一組意思相反的「反義詞」，請問是下列哪一組？',
+        options: [
+          '「淺」灘 ↔ 「深」海',
+          '「繼」續 ↔ 「連」續',
+          '「沿」途 ↔ 「沿」路',
+          '「導」遊 ↔ 「引」導'
+        ],
+        answer: 0,
+        explanation: '第九課的「淺」（不深）正好與第七課的「深」（水面到底距離遠）互為反義詞！其他三組都是近義詞。'
+      },
+      {
+        id: 43,
+        lesson: 'L9',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第15題型',
+        stem: '「去圖書館借書時，必須先在櫃台辦理借閱（　），才能把書帶回家。」\n（　）中最適合填入下列哪一個課本語詞？',
+        options: [
+          '手續',
+          '續杯',
+          '挑戰',
+          '陣法'
+        ],
+        answer: 0,
+        explanation: '「手續」是指辦事的程序，借書、入學或出國前都需要辦理相關手續。'
+      },
+      {
+        id: 44,
+        lesson: 'L9',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第18題型',
+        stem: '下列哪一個句子「」中不適合填入「沿途」？',
+        options: [
+          '坐火車去花蓮時，「沿途」可以欣賞到壯麗的太平洋風景。',
+          '我們「沿途」有說有笑，不知不覺就走到了山頂的涼亭。',
+          '爸爸「沿途」把書桌上的課本和鉛筆盒整理得整整齊齊。',
+          '馬拉松比賽時，熱情的民眾在「沿途」為選手們加油打氣。'
+        ],
+        answer: 2,
+        explanation: '「沿途」是指一路上、在路途中的意思，適合用在行走或乘車移動時；整理書桌是定點動作，不適合用「沿途」。'
+      },
+      {
+        id: 45,
+        lesson: 'L9',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第9題型',
+        stem: '「疊」可以作為計算重疊堆積物的量詞（例如：一疊書）。下列哪一個句子最適合使用「疊」作為量詞？',
+        options: [
+          '老師抱著一（　）剛改好的國語考卷走進教室。',
+          '天空飛過一（　）美麗的彩鳳凰。',
+          '操場上有十（　）小朋友正在練習踩高蹺。',
+          '我在海岸邊撿到一（　）圓圓的小石頭。'
+        ],
+        answer: 0,
+        explanation: '考卷是一張一張平放重疊起來的物品，所以最適合用「一疊考卷」（與課本例詞「一疊書、兩疊文件」相同）。'
+      },
+      {
+        id: 46,
+        lesson: 'L9',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第11題型',
+        stem: '「山坡上的白雲一朵朵堆疊在一起，就像香甜柔軟的棉花糖那般可愛。」\n上面這句話運用了課本生字「疊」與「般」，請問主要是哪一種寫作技巧？',
+        options: [
+          '譬喻法（把白雲比喻成棉花糖）',
+          '設問法（自己提出問題再回答）',
+          '擬人法（把白雲當作人來寫）',
+          '排比法（連續使用三個相似句型）'
+        ],
+        answer: 0,
+        explanation: '句中使用「就像……那般」將白雲比喻成棉花糖，是三年級學力測驗常考的「譬喻法」喔！'
+      },
+      {
+        id: 47,
+        lesson: 'L9',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第22題型',
+        passageId: 'P9',
+        stem: '在《鳳凰山沿途的導覽挑戰》中，作者和阿凱在賽前做了什麼準備？',
+        options: [
+          '每天去操場練習踩高蹺與疊羅漢。',
+          '抱著一疊資料書，仔細研究鳳凰山步道的自然生態。',
+          '請評審老師先帶他們走一遍步道。',
+          '在溪岸邊抓了許多小魚準備帶到現場展示。'
+        ],
+        answer: 1,
+        explanation: '文章第一段明確提到：「我們事先抱著一疊厚厚的資料書，仔細研究鳳凰山步道的自然生態」。'
+      },
+      {
+        id: 48,
+        lesson: 'L9',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第24題型',
+        passageId: 'P9',
+        stem: '根據文章第二段，阿凱是如何向大家介紹溪水裡的小魚的？',
+        options: [
+          '用非常深奧難懂的專業術語解釋。',
+          '用淺白生動的語氣介紹牠們的習性。',
+          '直接跳進淺灘裡把小魚抓起來給大家看。',
+          '請評審老師自己看資料書上的說明。'
+        ],
+        answer: 1,
+        explanation: '文章第二段寫道：「阿凱指著淺灘裡的小魚，用淺白生動的語氣介紹牠們的習性」。'
+      },
+      {
+        id: 49,
+        lesson: 'L9',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第20題型',
+        passageId: 'P9',
+        stem: '這篇文章主要想表達什麼重點？',
+        options: [
+          '爬鳳凰山非常累人，不適合小朋友參加。',
+          '只要事先認真準備並與夥伴同心協力，就能克服挑戰獲得成功。',
+          '當導遊只需要會說笑話，不需要研究自然生態。',
+          '鳳凰山只有岩石奇景，沒有其他動植物。'
+        ],
+        answer: 1,
+        explanation: '作者與阿凱在賽前認真研究資料，比賽中分工合作、堅持到底，最後順利獲得讚賞，展現了團隊合作與努力不懈的精神。'
+      },
+      {
+        id: 50,
+        lesson: 'L9',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第16題型',
+        passageId: 'P9',
+        stem: '文章第二段「欣賞山壁上層層『重疊』的岩石奇景」中，「重疊」的「疊」是什麼意思？',
+        options: [
+          '把衣服摺整齊',
+          '一層一層向上堆積、重複',
+          '計算書本的單位',
+          '用腳踐踏草皮'
+        ],
+        answer: 1,
+        explanation: '山壁上的岩石一層層堆疊、重複交錯，符合課本「疊」的第①②種意思（一層一層向上堆積、重複）。'
+      },
+
+      // ----------------- 第10課專練 (18題) -----------------
+      {
+        id: 51,
+        lesson: 'L10',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「飾」有①供裝扮的物品 ②裝扮、打扮 ③扮演 的意思。\n下列哪一個選項中的「飾」字，是「扮演」的意思？',
+        options: [
+          '這部兒童舞台劇由我們班長「飾」演勇敢的小王子。',
+          '節慶時，族人會穿上華麗的傳統服「飾」載歌載舞。',
+          '聖誕節快到了，大家一起用彩帶和鈴鐺裝「飾」教室。',
+          '媽媽的首飾盒裡放著一條奶奶送給她的珍珠項鍊。'
+        ],
+        answer: 0,
+        explanation: '「飾演」是指在戲劇中扮演某個角色，符合第③種解釋。②「服飾」和④「首飾」是物品；③「裝飾」則是裝扮的意思。'
+      },
+      {
+        id: 52,
+        lesson: 'L10',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「參」有①干預、加入 ②以相關的資料來幫助研究 ③進見 的意思。\n下列哪一個選項中的「參」字，是「以相關資料幫助研究」的意思？',
+        options: [
+          '全班同學都報名「參」加了今年的校慶大隊接力賽。',
+          '寫自然報告時，我上網搜尋了許多「參」考資料。',
+          '古時候的大臣每天早上都要進宮「參」見國王。',
+          '謝謝大家熱烈「參」與這次的社區淨灘活動。'
+        ],
+        answer: 1,
+        explanation: '「參考資料」是指用來幫助研究或寫作的資料，符合第②種解釋。①和④是加入；③「參見」則是進見的意思。'
+      },
+      {
+        id: 53,
+        lesson: 'L10',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「響」有①聲音 ②回應 ③聲音宏大 的意思。\n下列哪一個選項中的「響」字，是「回應」的意思？',
+        options: [
+          '半夜突然傳來一陣巨「響」，把大家都嚇了一跳。',
+          '小美在演講比賽時說話聲音非常「響」亮，全場都聽得很清楚。',
+          '學校發起愛心捐書活動，全校師生都熱烈「響」應。',
+          '山谷裡傳來陣陣清脆的回「響」，十分有趣。'
+        ],
+        answer: 2,
+        explanation: '「響應」是指聽了號召後用行動來回應支持，符合第②種解釋。①和④是聲音；②「響亮」則是形容聲音宏大。'
+      },
+      {
+        id: 54,
+        lesson: 'L10',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「婚禮上，新郎和新娘端起酒杯向長輩『敬』酒。」\n下列哪一個選項中的「敬」字，意思和上面句子最接近？',
+        options: [
+          '我們在學校裡要「敬」愛師長、友愛同學。',
+          '過年時，晚輩雙手端起熱茶向爺爺奶奶「敬」茶拜年。',
+          '面對任何工作，爸爸總是抱持著謹慎「敬」業的態度。',
+          '他是社區裡最受大家尊「敬」的慈善家。'
+        ],
+        answer: 1,
+        explanation: '題幹的「敬酒」和②「敬茶」都是「有禮貌地雙手獻上」的意思！①和④是尊重；③則是慎重恭謹的意思。'
+      },
+      {
+        id: 55,
+        lesson: 'L10',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「爺爺把多年來收『藏』的古董郵票拿出來與我們分享。」\n下列哪一個選項中的「藏」字，意思和上面句子相同？',
+        options: [
+          '玩捉迷藏時，弟弟躲「藏」在厚厚的窗簾後面。',
+          '這座圖書館裡「藏」書豐富，有許多珍貴的繪本。',
+          '松鼠在秋天時會把堅果隱「藏」在樹洞裡準備過冬。',
+          '部落婚禮中有一個好玩的習俗叫做「藏」新娘。'
+        ],
+        answer: 1,
+        explanation: '題幹的「收藏」和②「藏書」都是「收存、保存」的意思！①、③、④都是「躲起來、隱避起來」的意思。'
+      },
+      {
+        id: 56,
+        lesson: 'L10',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「惜」有①愛、憐 ②捨不得 ③惋嘆、感到後悔 的意思。\n下列哪一個選項中的「惜」字，是「惋嘆、感到後悔」的意思？',
+        options: [
+          '我們應該珍「惜」得來不易的和平與幸福生活。',
+          '真可「惜」！今天下起大雨，原定的戶外教學只好延期了。',
+          '這對好朋友在火車站依依不捨地互相「惜」別。',
+          '他對待朋友非常大方，從來不吝「惜」分享自己的玩具。'
+        ],
+        answer: 1,
+        explanation: '「可惜」是指對事情感到惋嘆、遺憾，符合第③種解釋。①「珍惜」是愛憐；③「惜別」和④「吝惜」都是捨不得的意思。'
+      },
+      {
+        id: 57,
+        lesson: 'L10',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「今天班長請假，老師請我（　）替他（　）領全班同學一起朗讀課文。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '帶 ／ 代',
+          '代 ／ 帶',
+          '代 ／ 代',
+          '帶 ／ 帶'
+        ],
+        answer: 1,
+        explanation: '這題呼應學力測驗經典考題！替別人做事要用人部的「代」（代替、代表）；引導、領著大家則要用「帶」（帶領）。'
+      },
+      {
+        id: 58,
+        lesson: 'L10',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「升旗典禮時，全校同學安（　）地排好隊伍，向國旗行最（　）禮。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '敬 ／ 靜',
+          '靜 ／ 敬',
+          '鏡 ／ 敬',
+          '靜 ／ 鏡'
+        ],
+        answer: 1,
+        explanation: '不出聲、有秩序要用「靜」（安靜）；表示尊重與禮貌要用「敬」（敬禮、尊敬）。'
+      },
+      {
+        id: 59,
+        lesson: 'L10',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第3題型',
+        stem: '「這件手工編織的傳統服飾，上面的花紋非常（　）緻美麗。」\n（　）內應該填入哪一個國字？',
+        options: [
+          '睛',
+          '晴',
+          '精',
+          '猜'
+        ],
+        answer: 2,
+        explanation: '形容手工細緻、細密要用米部的「精」（精緻、精細）。「睛」是眼睛，「晴」是晴天。'
+      },
+      {
+        id: 60,
+        lesson: 'L10',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第5題型',
+        stem: '課本第十課生字解釋中提到，「精」在形容細緻、細密時，是與下列哪一個字相對（反義詞）？',
+        options: [
+          '細',
+          '粗',
+          '美',
+          '純'
+        ],
+        answer: 1,
+        explanation: '課本「精」的第③個解釋明確指出：「細緻、細密。與『粗』相對」（例如：精細↔粗糙）。'
+      },
+      {
+        id: 61,
+        lesson: 'L10',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第15題型',
+        stem: '「每個地方都有獨特的風土民情，我們應該尊重並了解當地的傳統（　）。」\n（　）中最適合填入下列哪一個課本語詞？',
+        options: [
+          '習俗',
+          '俗人',
+          '通俗',
+          '俗套'
+        ],
+        answer: 0,
+        explanation: '「習俗」是指民間流傳下來的風俗習慣，符合尊重各地傳統文化的語境。'
+      },
+      {
+        id: 62,
+        lesson: 'L10',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第4題型',
+        stem: '「同學之間在學習上彼此幫忙、共同進步，讓整個班級充滿溫暖的氣氛。」\n這個情境最適合用下列哪一個課本語詞來形容？',
+        options: [
+          '互助合作',
+          '隔代教養',
+          '惋惜後悔',
+          '相連不斷'
+        ],
+        answer: 0,
+        explanation: '「互」是彼此的意思，「互助合作」就是彼此互相幫助，最適合形容同學間共同學習進步的氣氛！'
+      },
+      {
+        id: 63,
+        lesson: 'L10',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第9題型',
+        stem: '「代」可以作為計算輩分的量詞。下列哪一個句子最適合使用「代」作為量詞？',
+        options: [
+          '這座百年老店已經傳承了三（　），依然保持著傳統的好味道。',
+          '桌子上擺著兩（　）裝滿香甜米酒的木杯。',
+          '今天婚禮上來了五十（　）熱情的親朋好友。',
+          '書架上整齊地排著一（　）厚厚的百科全書。'
+        ],
+        answer: 0,
+        explanation: '「三代」是指祖父、父親、兒子三個輩分（例如：三代同堂、隔代），符合「代」計算輩分的量詞用法！'
+      },
+      {
+        id: 64,
+        lesson: 'L10',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第19題型',
+        stem: '「雖然部落婚禮的習俗和都市不同，但祝福新人的心意卻是一樣的。」\n下列哪一個選項最能代表這句話的意思？',
+        options: [
+          '因為部落婚禮的習俗很特別，所以大家才祝福新人。',
+          '部落婚禮和都市婚禮的習俗不同，祝福新人的心意也不同。',
+          '即使部落婚禮與都市習俗不一樣，大家祝福新人的心意仍然相同。',
+          '只有參加部落婚禮的人，才會真心祝福新人幸福。'
+        ],
+        answer: 2,
+        explanation: '這題仿照學力測驗第19題的轉折句意理解，「雖然……但……」表示前後對比，重點在於「祝福新人的心意是一樣的」。'
+      },
+      {
+        id: 65,
+        lesson: 'L10',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第22題型',
+        passageId: 'P10',
+        stem: '根據《部落裡的熱鬧婚禮習俗》，新郎在「藏新娘」的習俗中必須怎麼做才能找到新娘？',
+        options: [
+          '必須先喝完十杯香甜的米酒。',
+          '必須在親友的歡呼聲中，通過一道道考驗。',
+          '必須自己縫製一件美麗的傳統服飾。',
+          '必須大聲唱出部落的傳統歌謠。'
+        ],
+        answer: 1,
+        explanation: '文章第二段明確寫道：「新郎必須在親友的歡呼聲中，通過一道道考驗，才能順利找到新娘。」'
+      },
+      {
+        id: 66,
+        lesson: 'L10',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第24題型',
+        passageId: 'P10',
+        stem: '文章中，新人雙手捧著木製的連杯一起喝米酒，象徵什麼意義？',
+        options: [
+          '代表兩人從此互相扶持、同心協力。',
+          '代表兩人的酒量非常好，都不會喝醉。',
+          '代表婚禮已經全部結束，大家可以回家了。',
+          '代表新郎已經通過了所有的體能測驗。'
+        ],
+        answer: 0,
+        explanation: '文章第二段最後一句指出：「一起喝下香甜的米酒，代表兩人從此互相扶持、同心協力。」'
+      },
+      {
+        id: 67,
+        lesson: 'L10',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第20題型',
+        passageId: 'P10',
+        stem: '作者參與這場部落婚禮後，獲得了什麼重要的體會？',
+        options: [
+          '以後自己結婚時也要舉辦藏新娘的遊戲。',
+          '部落裡的米酒非常香甜好喝。',
+          '學會了尊重與珍惜不同族群的美好文化。',
+          '傳統服飾雖然漂亮，但穿起來很熱。'
+        ],
+        answer: 2,
+        explanation: '文章最後一句總結了全篇主旨：「透過參與這場婚禮，我學會了尊重與珍惜不同族群的美好文化。」'
+      },
+      {
+        id: 68,
+        lesson: 'L10',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第16題型',
+        passageId: 'P10',
+        stem: '文章第三段「把這份難得的喜悅『收藏』在心裡」中，「收藏」是什麼意思？',
+        options: [
+          '躲起來不讓別人發現',
+          '珍貴地收存、記在心裡',
+          '把禮物鎖進保險箱裡',
+          '假裝自己沒有參加婚禮'
+        ],
+        answer: 1,
+        explanation: '「收藏」在課本中是「收存」的意思，用在心裡就是把美好的回憶與喜悅珍貴地保存起來。'
+      },
+
+      // ----------------- 第11課專練 (18題) -----------------
+      {
+        id: 69,
+        lesson: 'L11',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「修」有①整治 ②裝扮、裝飾 ③學習、研究 的意思。\n下列哪一個選項中的「修」字，是「學習、研究」的意思？',
+        options: [
+          '爸爸把壞掉的腳踏車牽到車行請師傅「修」理。',
+          '寫完作文後，我們應該再讀一遍，把不通順的句子「修」飾得更優美。',
+          '王老師利用暑假期間到大學進「修」，學習新的教學方法。',
+          '工人叔叔正在馬路上整「修」破損的水溝蓋。'
+        ],
+        answer: 2,
+        explanation: '「進修」是指繼續學習、研究學問，符合第③種解釋。①和④「修理、整修」是整治；②「修飾」則是裝扮、裝飾使更美好的意思。'
+      },
+      {
+        id: 70,
+        lesson: 'L11',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「息」有①停止活動，放鬆身心 ②呼吸時出入的氣流 ③音訊、音信 的意思。\n下列哪一個選項中的「息」字，是「音訊、音信」的意思？',
+        options: [
+          '下課鐘聲響了，大家走出教室到操場上「息」一會兒。',
+          '玩捉迷藏時，他躲在衣櫃裡屏住鼻「息」，深怕被發現。',
+          '表哥終於傳來考上理想學校的好消「息」，全家人都好開心。',
+          '跑完八百公尺後，我坐在樹蔭下休「息」喝水。'
+        ],
+        answer: 2,
+        explanation: '「消息、信息、訊息」是指音訊與音信，符合第③種解釋。①和④是停止活動放鬆身心；②「鼻息」則是呼吸的氣流。'
+      },
+      {
+        id: 71,
+        lesson: 'L11',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「附」有①靠近、親近 ②黏著不分開 ③應和 的意思。\n下列哪一個選項中的「附」字，是「應和」的意思？',
+        options: [
+          '我家「附」近開了一家新的兒童書店，走路五分鐘就到了。',
+          '班長提議舉辦同樂會，全班同學都舉手「附」議贊成。',
+          '貝殼上「附」著了許多小小的藤壺，看起來凹凸不平。',
+          '下課時，大家喜歡在學校「附」近的公園裡玩耍。'
+        ],
+        answer: 1,
+        explanation: '「附議、附和」是指同意並應和別人的意見，符合第③種解釋。①和④「附近」是靠近；③「附著」則是黏著不分開的意思。'
+      },
+      {
+        id: 72,
+        lesson: 'L11',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「大掃除時，全班同學一起動手『除』去牆壁上的髒汙。」\n下列哪一個選項中的「除」字，意思和上面句子不同？',
+        options: [
+          '農夫辛勤地拔「除」菜園裡的雜草，讓青菜長得更好。',
+          '數學課時，老師教我們計算「六除以二」等於三。',
+          '只要我們下定決心，就能改「除」粗心大意的壞習慣。',
+          '過年前夕，家家戶戶都會大掃「除」，迎接新的一年。'
+        ],
+        answer: 1,
+        explanation: '題幹與①、③、④的「除去、拔除、改除、掃除」都是「去掉」的意思；只有②「六除以二」是數學上的「除法」運算喔！'
+      },
+      {
+        id: 73,
+        lesson: 'L11',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「零」有①不成整數的 ②降下、落下 的意思。\n下列哪一個選項中的「零」字，是「降下、落下」的意思？',
+        options: [
+          '我把每天剩下的「零」用錢存進小豬撲滿裡。',
+          '秋天到了，陣陣冷風吹得樹葉紛紛飄「零」落下。',
+          '修車廠裡擺滿了各式各樣的汽車「零」件。',
+          '這件文具只要九十九元，我拿出一張百元鈔票給老闆找「零」。'
+        ],
+        answer: 1,
+        explanation: '「飄零、零落、凋零」是指花葉降下、落下的樣子，符合第②種解釋。①「零用錢」、③「零件」、④「找零」都是不成整數的意思。'
+      },
+      {
+        id: 74,
+        lesson: 'L11',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「寫功課要專心，千萬不可以一再『拖』延時間。」\n下列哪一個選項中的「拖」字，意思和上面句子相同？',
+        options: [
+          '車子在高速公路上拋錨了，只好請「拖」吊車來幫忙。',
+          '爺爺每天清晨都會「拖」著小推車去菜市場買菜。',
+          '這件事情非常緊急，必須立刻處理，不能再「拖」下去了。',
+          '值日生拿著拖把，把教室的地板「拖」得乾乾淨淨。'
+        ],
+        answer: 2,
+        explanation: '題幹的「拖延」和③「不能再拖下去」都是「延遲擱置」的意思！①和②是牽拉重物；④則是擦拭地板的動作。'
+      },
+      {
+        id: 75,
+        lesson: 'L11',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「農夫每天在烈日下（　）苦耕種，看到稻穗豐收時，臉上露出了（　）福的笑容。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '幸 ／ 辛',
+          '辛 ／ 幸',
+          '幸 ／ 幸',
+          '辛 ／ 辛'
+        ],
+        answer: 1,
+        explanation: '勞苦、不輕鬆要用「辛」（辛苦）；福分、好運則要用「幸」（幸福、幸好）。（也可順便複習第七課的「欣」喜喔！）'
+      },
+      {
+        id: 76,
+        lesson: 'L11',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「爸爸在一家汽車製造（　）工作，假日則常帶我們去社區的廣（　）上放風箏。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '場 ／ 廠',
+          '廠 ／ 場',
+          '廠 ／ 廠',
+          '場 ／ 場'
+        ],
+        answer: 1,
+        explanation: '「厂」字頭的「廠」是指製造或修理器物的場所（工廠、修車廠）；「土」字旁的「場」則是指空曠的平地（廣場、操場）。'
+      },
+      {
+        id: 77,
+        lesson: 'L11',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第3題型',
+        stem: '「寫完考卷後，一定要從頭到尾仔細檢（　）一遍，才不會粗心寫錯。」\n（　）內應該填入哪一個國字？',
+        options: [
+          '察',
+          '查',
+          '茶',
+          '擦'
+        ],
+        answer: 1,
+        explanation: '「檢查」的「查」是木字頭，有考察、檢尋的意思（檢查、查字典）。「察」通常用在觀察、警察。'
+      },
+      {
+        id: 78,
+        lesson: 'L11',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第15題型',
+        stem: '「今天出門前媽媽提醒我帶傘，（　）我有聽媽媽的話，下午果然下起了傾盆大雨。」\n（　）中最適合填入下列哪一個課本語詞？',
+        options: [
+          '幸虧',
+          '拖延',
+          '凋零',
+          '退休'
+        ],
+        answer: 0,
+        explanation: '「幸虧」（或「幸好」）是指因為某個原因而避免了不好的結果，意外獲得好運而高興，最符合帶傘躲過大雨的情境！'
+      },
+      {
+        id: 79,
+        lesson: 'L11',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第5題型',
+        stem: '第十一課的「修」有「裝扮、裝飾」的意思（例如：修飾），這和第十課哪一個生字的意思最接近？',
+        options: [
+          '飾（裝飾、修飾）',
+          '藏（收藏、躲藏）',
+          '惜（珍惜、可惜）',
+          '響（聲響、響亮）'
+        ],
+        answer: 0,
+        explanation: '第十課的「飾」和第十一課的「修」都有「裝扮、裝飾」的意思，兩個字合起來就是課本例詞「修飾」喔！'
+      },
+      {
+        id: 80,
+        lesson: 'L11',
+        category: 'vocabulary',
+        categoryName: '語詞情境應用與反義詞',
+        examRef: '仿學力測驗第18題型',
+        stem: '下列哪一個句子「」中不適合填入「附近」？',
+        options: [
+          '學校「附近」有一家文具店，下課後常有學生去買鉛筆。',
+          '我們在公園「附近」發現了一隻迷路的小花狗。',
+          '太陽系「附近」的銀河系距離我們有好幾萬光年之遠。',
+          '爸爸把車子停在餐廳「附近」的停車場裡。'
+        ],
+        answer: 2,
+        explanation: '「附近」是指靠近、鄰近的地方；既然相距「好幾萬光年之遠」，就不適合用「附近」來形容了。'
+      },
+      {
+        id: 81,
+        lesson: 'L11',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第9題型',
+        stem: '「陣」可以作為計算事情或動作的量詞，多與「一」連用。下列哪一個句子最適合使用「陣」作為量詞？',
+        options: [
+          '午後突然吹來一（　）涼風，把夏天的炎熱全都吹散了。',
+          '書桌上放著一（　）剛從圖書館借來的故事書。',
+          '今天修車廠裡來了五（　）等待修車的客人。',
+          '這間百年老店已經經營了三（　）人。'
+        ],
+        answer: 0,
+        explanation: '「一陣風、一陣雨、一陣掌聲」都是使用「陣」作為量詞！（②用「疊」或「本」、③用「位」、④用「代」）。'
+      },
+      {
+        id: 82,
+        lesson: 'L11',
+        category: 'grammar',
+        categoryName: '句意轉換與語法量詞',
+        examRef: '仿學力測驗第19題型',
+        stem: '「幸虧叔叔及時發現水管鬆脫，車子才沒有發生更嚴重的故障。」\n下列哪一個選項最能代表這句話的意思？',
+        options: [
+          '因為車子發生嚴重故障，所以叔叔才發現水管鬆脫。',
+          '多虧叔叔提早發現水管鬆脫，車子因此避免了嚴重的故障。',
+          '叔叔沒有發現水管鬆脫，導致車子發生嚴重的故障。',
+          '只要把水管拔掉，車子就不會再發生任何故障了。'
+        ],
+        answer: 1,
+        explanation: '這題仿照學力測驗第19題的因果與條件句理解，「幸虧……才沒有……」表示多虧了前面的原因，才避免了後面的壞結果。'
+      },
+      {
+        id: 83,
+        lesson: 'L11',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第22題型',
+        passageId: 'P11',
+        stem: '在《修車廠裡的驚險午後》中，剛開進店門口的轎車發生了什麼突發狀況？',
+        options: [
+          '輪胎突然爆胎，撞到了路邊的電線桿。',
+          '引擎蓋突然冒出陣陣黑煙。',
+          '車子裡的冷氣壞掉，吹出陣陣熱風。',
+          '車門卡住打不開，駕駛被困在車子裡。'
+        ],
+        answer: 1,
+        explanation: '文章第二段明確寫道：「一輛剛開進店門口的轎車引擎蓋竟然冒出陣陣黑煙！」'
+      },
+      {
+        id: 84,
+        lesson: 'L11',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第23題型',
+        passageId: 'P11',
+        stem: '根據文章第二段，這輛轎車冒出黑煙的原因是什麼？',
+        options: [
+          '車子裡的汽油全部漏光了。',
+          '冷卻水管鬆脫了。',
+          '車子太久沒有去洗車場清洗。',
+          '引擎裡面的小零件全部生鏽了。'
+        ],
+        answer: 1,
+        explanation: '文章第二段最後一句指出：「幸虧發現得早，只是冷卻水管鬆脫，沒有造成更嚴重的故障。」'
+      },
+      {
+        id: 85,
+        lesson: 'L11',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第16題型',
+        passageId: 'P11',
+        stem: '文章第三段「叔叔一刻也不『拖延』，馬上動手整修」中，「拖延」是什麼意思？',
+        options: [
+          '開著拖車把車拉走',
+          '延遲擱置、浪費時間',
+          '把地板擦乾淨',
+          '向別人借用工具'
+        ],
+        answer: 1,
+        explanation: '「拖延」是指把事情往後延遲擱置，不立刻處理，符合課本「拖」的第②種意思。'
+      },
+      {
+        id: 86,
+        lesson: 'L11',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第20題型',
+        passageId: 'P11',
+        stem: '讀完《修車廠裡的驚險午後》後，作者對叔叔產生了什麼樣的敬佩與想法？',
+        options: [
+          '覺得修車廠太危險了，以後再也不要靠近。',
+          '希望叔叔趕快把修車廠關掉，不要再工作了。',
+          '佩服叔叔忙碌卻認真的態度，立志未來也要做個熱心助人的人。',
+          '覺得開拖車非常好玩，明天就想自己開開看。'
+        ],
+        answer: 2,
+        explanation: '文章最後一句總結了作者的感想：「看著叔叔忙碌卻認真的背影，我心想：等叔叔下班退休後，我一定要像他一樣做個熱心助人的人！」'
+      },
+
+      // ----------------- 第12課專練 (18題) -----------------
+      {
+        id: 87,
+        lesson: 'L12',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '致敬115年學力測驗第14題',
+        stem: '「壓」有①由上往下施加力量 ②用武力或威勢制止、驅策他人 ③壓力的簡稱 的意思。\n下列哪一個選項中的「壓」字，是「由上往下施加力量」的意思？',
+        options: [
+          '書桌上的考卷請用鉛筆盒「壓」著，才不會被電風扇吹走。',
+          '阿壯總是仗著自己力氣大欺「壓」弱小同學，大家都不喜歡他。',
+          '這場突如其來的大雨，很快就把山林裡的火勢鎮「壓」下去了。',
+          '爺爺每天早上都會量血「壓」，注意自己的身體健康。'
+        ],
+        answer: 0,
+        explanation: '這題完全致敬115年學力測驗第14題！用鉛筆盒「壓著」考卷（以及課本例詞「壓垮」），都是「由上往下施加力量」，符合第①種解釋。②、③是制止或欺負；④「血壓」則是壓力的簡稱。'
+      },
+      {
+        id: 88,
+        lesson: 'L12',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「逗」有①引弄 ②停頓不前、停留 ③標點符號的「，」號 的意思。\n下列哪一個選項中的「逗」字，是「停頓不前、停留」的意思？',
+        options: [
+          '小丑表演了許多「逗」趣的動作，讓台下的觀眾笑得合不攏嘴。',
+          '放學後要直接回家，不可以在路邊隨便「逗」留玩耍。',
+          '寫作文時，句子中間需要稍微停頓的地方要加上「逗」號。',
+          '哥哥喜歡用羽毛棒「逗」弄家裡的小橘貓。'
+        ],
+        answer: 1,
+        explanation: '「逗留」是指在某個地方停頓不前、停留，符合第②種解釋。①和④「逗趣、逗弄」是引弄；③「逗號」則是標點符號。'
+      },
+      {
+        id: 89,
+        lesson: 'L12',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「透」有①穿過 ②澈底而充分 ③超過 的意思。\n下列哪一個選項中的「透」字，是「澈底而充分」的意思？',
+        options: [
+          '清晨的陽光「透」過玻璃窗，溫暖地灑在我的書桌上。',
+          '樹上的芒果已經熟「透」了，散發出陣陣香甜的味道。',
+          '爸爸這幾天工作過度、體力「透」支，週末需要好好休息。',
+          '這件雨衣的防水效果很好，雨水完全無法穿「透」。'
+        ],
+        answer: 1,
+        explanation: '「熟透」（以及課本例詞「摸透」）是指澈底而充分的程度，符合第②種解釋。①和④「透過、穿透」是穿過；③「透支」則是超過限度的意思。'
+      },
+      {
+        id: 90,
+        lesson: 'L12',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「老師提醒大家要『握』緊手中的毛筆，才能寫出工整的書法字。」\n下列哪一個選項中的「握」字，意思和上面句子相同？',
+        options: [
+          '我們應該「把」握每一個學習的機會，充實自己的知識。',
+          '只要能「掌」握正確的解題方法，數學題目就會變得很容易。',
+          '過馬路時，小朋友要緊緊「握」住爸爸媽媽的手才安全。',
+          '這位船長經驗豐富，能穩穩「掌」握船隻航行的方向。'
+        ],
+        answer: 2,
+        explanation: '題幹的「握緊毛筆」（課本例詞「握筆」）和③「握住爸爸媽媽的手」都是「用手掌執持或抓緊」的意思！①、②、④的「把握、掌握」則是掌管、控制的意思。'
+      },
+      {
+        id: 91,
+        lesson: 'L12',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第14題型',
+        stem: '「視」有①看、查看 ②看待、對待 的意思。\n下列哪一個選項中的「視」字，是「看待、對待」的意思？',
+        options: [
+          '媽媽每天晚上都會和住在高雄的外婆「視」訊聊天。',
+          '小貓咪安靜地坐在窗台邊，專注地凝「視」著外面的小鳥。',
+          '過馬路時絕對不可以低頭滑手機，必須重「視」交通安全。',
+          '近「視」的小朋友如果不戴眼鏡，看黑板上的字會很模糊。'
+        ],
+        answer: 2,
+        explanation: '「重視」（以及課本例詞「忽視」）是指看重、對待的態度，符合第②種解釋。①「視訊」、②「凝視」、④「近視」都與眼睛「看」有關。'
+      },
+      {
+        id: 92,
+        lesson: 'L12',
+        category: 'polysemy',
+        categoryName: '一字多義情境推論',
+        examRef: '仿學力測驗第16題型',
+        stem: '「除夕夜晚上，全家人聚在一起吃年夜飯，享受『團』圓的幸福時光。」\n下列哪一個選項中的「團」字，意思和上面句子最接近？',
+        options: [
+          '妹妹把寫錯的計算紙揉成一個小紙「團」，丟進資源回收桶。',
+          '麵包師傅雙手用力地揉著麵「團」，準備烤出香噴噴的麵包。',
+          '只要全班同學「團」結一心，一定能在大隊接力賽獲得好成績。',
+          '元宵節時，媽媽煮了一鍋圓滾滾的芝麻湯圓，像一個個小白「團」。'
+        ],
+        answer: 2,
+        explanation: '題幹的「團圓」和③「團結」都是「結合、聚集」的意思！①「紙團」、②「麵團」、④「小白團」都是指圓球形的物體。'
+      },
+      {
+        id: 93,
+        lesson: 'L12',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「今天搭（　）火車去旅遊時，我把午餐（　）下的麵包分給飢餓的小鳥吃。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '剩 ／ 乘',
+          '乘 ／ 剩',
+          '乘 ／ 乘',
+          '剩 ／ 剩'
+        ],
+        answer: 1,
+        explanation: '這題結合第7課與第12課生字！搭坐交通工具要用「乘」（搭乘）；殘留、多出來的要用刀部的「剩」（剩下、剩餘）。'
+      },
+      {
+        id: 94,
+        lesson: 'L12',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「妹妹每天出門前都會照（　）子整理儀容，見到鄰居長輩也會很有禮貌地行（　）禮。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '敬 ／ 鏡',
+          '鏡 ／ 敬',
+          '靜 ／ 敬',
+          '鏡 ／ 靜'
+        ],
+        answer: 1,
+        explanation: '這題結合第10課與第12課生字！用來反映物體形象的器具是金部的「鏡」（鏡子）；表示尊重禮貌則是「敬」（敬禮、尊敬）。'
+      },
+      {
+        id: 95,
+        lesson: 'L12',
+        category: 'phonology',
+        categoryName: '同音字與形近字辨析',
+        examRef: '仿學力測驗第1題型',
+        stem: '「我們在清澈的（　）灘邊散步時，意外在沙子裡撿到一枚閃閃發亮的古（　）幣。」\n上述文句（　）中按照順序應該填入什麼國字？',
+        options: [
+          '錢 ／ 淺',
+          '淺 ／ 錢',
+          '淺 ／ 淺',
+          '錢 ／ 錢'
+        ],
+        answer: 1,
+        explanation: '這題結合第9課與第12課生字！水不深的地方是水部的「淺」（淺灘）；貨幣、款項則是金部的「錢」（錢幣、壓歲錢）。'
+      },
+      {
+        id: 96,
+        lesson: 'L12',
+        category: 'vocabulary',
+        categoryName: '語詞情境與近反義詞',
+        examRef: '仿學力測驗第5題型',
+        stem: '「我們應該（　）大自然的保護，千萬不可以（　）環境汙染帶來的危機。」\n上述文句中適合填入一組意思相反的「反義詞」，請問是下列哪一組？',
+        options: [
+          '重視 ／ 忽視',
+          '視訊 ／ 凝視',
+          '團圓 ／ 團結',
+          '默默 ／ 默許'
+        ],
+        answer: 0,
+        explanation: '課本第12課「視」字中，看重、在乎是「重視」，不放在心上、不注意是「忽視」，兩者正好是一組反義詞！'
+      },
+      {
+        id: 97,
+        lesson: 'L12',
+        category: 'vocabulary',
+        categoryName: '語詞情境與近反義詞',
+        examRef: '仿學力測驗第15題型',
+        stem: '「現在的網路科技非常發達，我們只要打開電腦或手機，就能快速查詢到各種豐富的（　）。」\n（　）中最適合填入下列哪一個課本語詞？',
+        options: [
+          '資訊',
+          '審訊',
+          '逗留',
+          '透支'
+        ],
+        answer: 0,
+        explanation: '「資訊」是指消息、信息，符合透過網路查詢資料的情境。「審訊」是警察或法官審問犯人。'
+      },
+      {
+        id: 98,
+        lesson: 'L12',
+        category: 'vocabulary',
+        categoryName: '語詞情境與近反義詞',
+        examRef: '仿學力測驗第4題型',
+        stem: '「爸爸雖然嘴上沒有說出來，但心裡其實已經答應讓我參加夏令營了。」\n這個情境最適合用下列哪一個課本語詞來形容？',
+        options: [
+          '默許',
+          '欺壓',
+          '偵訊',
+          '透支'
+        ],
+        answer: 0,
+        explanation: '課本第12課「默」的第②個解釋是：「內心認可或允許卻不表現出來」，例詞正是「默許、默認」！'
+      },
+      {
+        id: 99,
+        lesson: 'L12',
+        category: 'grammar',
+        categoryName: '標點符號與語法常識',
+        examRef: '仿114年學力測驗第9題',
+        stem: '「逗號（，）」是用在句子中間需要停頓的地方。下列哪一個句子裡的「，」使用得最正確、最通順？',
+        options: [
+          '過年時，我收到了爺爺奶奶送的壓歲錢，心裡非常開心。',
+          '過年時我收到了，爺爺奶奶送的壓歲錢心裡非常開心。',
+          '過年時我收到了爺爺，奶奶送的壓歲錢心裡，非常開心。',
+          '過年，時我收到了爺爺奶奶送的，壓歲錢心裡非常開心。'
+        ],
+        answer: 0,
+        explanation: '這題仿照114年學力測驗第9題！在時間副詞「過年時」後面以及「收到壓歲錢」後加上逗號（，），語氣停頓最自然通順。'
+      },
+      {
+        id: 100,
+        lesson: 'L12',
+        category: 'grammar',
+        categoryName: '標點符號與語法常識',
+        examRef: '跨課親屬稱謂理解',
+        stem: '第十二課的「叔父（叔叔）」是指父親的弟弟；那麼在第十一課學過的「嬸嬸」，是指下列哪一位親人？',
+        options: [
+          '叔父（叔叔）的妻子',
+          '爸爸的姊姊或妹妹',
+          '媽媽的哥哥或弟弟',
+          '爺爺的哥哥或弟弟'
+        ],
+        answer: 0,
+        explanation: '跨課小知識連結！第12課學到「叔」是父親的弟弟，第11課學到「嬸」就是稱叔父的妻子（叔叔的太太）喔！'
+      },
+      {
+        id: 101,
+        lesson: 'L12',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第22題型',
+        passageId: 'P12',
+        stem: '根據《透過視訊和叔叔團圓》這篇文章，叔叔今年過年為什麼無法回到大樓和家人一起吃年夜飯？',
+        options: [
+          '因為叔叔出國旅遊忘記買回程機票。',
+          '因為叔叔在國外工作忙碌，無法回來。',
+          '因為外面下著暴風雨，飛機全部停飛了。',
+          '因為叔叔正在醫院裡照顧生病的嬸嬸。'
+        ],
+        answer: 1,
+        explanation: '文章第一段第一句明確寫道：「今年過年時，在國外工作的叔叔因為工作忙碌，無法回到我們住的大樓一起吃年夜飯。」'
+      },
+      {
+        id: 102,
+        lesson: 'L12',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第23題型',
+        passageId: 'P12',
+        stem: '在視訊通話中，誰做鬼臉逗弄小娃娃，讓小娃娃哈哈大笑？',
+        options: [
+          '平時默默不愛說話的爺爺',
+          '在國外工作的叔叔',
+          '作者自己',
+          '抱著小娃娃的嬸嬸'
+        ],
+        answer: 2,
+        explanation: '文章第二段提到：「我開心地對著螢幕做鬼臉逗弄小娃娃，逗得他哈哈大笑，連平時默默不愛說話的爺爺也露出了慈祥的笑容。」'
+      },
+      {
+        id: 103,
+        lesson: 'L12',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第24題型',
+        passageId: 'P12',
+        stem: '文章中，叔叔在視訊裡除了請爸爸幫作者準備壓歲錢外，還鼓勵作者做什麼事？',
+        options: [
+          '每天都要幫忙洗剩下的碗盤。',
+          '好好握筆練字、把握時間多閱讀。',
+          '趕快存錢買一台新的平板電腦。',
+          '每天練習對著鏡子做鬼臉逗妹妹。'
+        ],
+        answer: 1,
+        explanation: '文章第三段第一句指出：「還鼓勵我要好好握筆練字、把握時間多閱讀。」'
+      },
+      {
+        id: 104,
+        lesson: 'L12',
+        category: 'reading',
+        categoryName: '課文主題閱讀理解',
+        examRef: '仿學力測驗第20題型',
+        passageId: 'P12',
+        stem: '這篇文章主要想表達什麼中心思想？',
+        options: [
+          '過年一定要收到很多壓歲錢才會開心。',
+          '平板電腦的鏡頭畫質非常清晰好用。',
+          '即使家人相隔千里，透過現代科技與滿滿的愛，依然能溫馨團圓。',
+          '小娃娃非常喜歡看別人做鬼臉。'
+        ],
+        answer: 2,
+        explanation: '文章最後一句總結了全篇主旨：「雖然我們相隔千里，但透過科技的資訊傳遞，全家人依然在雲端上溫馨團圓了！」'
+      }
+    ];
+
+    /* =========================================================================
+     * 4. 應用程式狀態管理
+     * ========================================================================= */
+    let currentPracticeMode = 'exam'; // 'exam' | 'match' | 'cloze' | 'mistakes'
+    let currentScope = 'L12'; // 預設開啟最新加入的「第12課專練」，可一鍵切換其他課或總複習
+    let currentDictTab = 'L12';
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // { questionId: optionIndex (0..3) }
+    let revealedIds = {}; // { questionId: true } 單題即時偷看解析紀錄
+    let mistakeIds = new Set(); // 自動收集答錯的題目 ID
+    let isSubmitted = false;
+    let isLargeFont = false;
+    let isKaiFont = false;
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    // 閃電配對遊戲狀態
+    let matchPairs = [];
+    let selectedLeftIdx = null;
+    let selectedRightIdx = null;
+    let matchedCount = 0;
+    let matchCombo = 0;
+
+    // 例詞填填看狀態
+    let clozeQuestions = [];
+    let clozeIdx = 0;
+    let clozeScore = 0;
+    let clozeAnswered = false;
+
+    /* =========================================================================
+     * 5. 模式與課別範圍切換邏輯
+     * ========================================================================= */
+    function switchPracticeMode(mode) {
+      currentPracticeMode = mode;
+      const modeSel = document.getElementById('modeSelect');
+      if (modeSel && modeSel.value !== mode) modeSel.value = mode;
+
+      const examView = document.getElementById('examMainView');
+      const matchView = document.getElementById('matchGameView');
+      const clozeView = document.getElementById('clozeGameView');
+
+      examView.classList.add('hidden');
+      matchView.classList.add('hidden');
+      clozeView.classList.add('hidden');
+
+      if (mode === 'match') {
+        matchView.classList.remove('hidden');
+        initMatchGame();
+      } else if (mode === 'cloze') {
+        clozeView.classList.remove('hidden');
+        initClozeGame();
+      } else if (mode === 'mistakes') {
+        if (mistakeIds.size === 0) {
+          showToast('太棒了！目前錯題特訓本是空的，先去做幾題測驗吧！');
+          switchPracticeMode('exam');
+          return;
+        }
+        examView.classList.remove('hidden');
+        resetCurrentExam();
+      } else {
+        examView.classList.remove('hidden');
+        resetCurrentExam();
+      }
+    }
+
+    function updateMistakeBadge() {
+      const modeSel = document.getElementById('modeSelect');
+      if (!modeSel) return;
+      const opt = modeSel.querySelector('option[value="mistakes"]');
+      if (opt) {
+        opt.innerText = `🎯 錯題特訓本 (${mistakeIds.size}題)`;
+      }
+    }
+
+    function switchExamScope(scope) {
+      currentScope = scope;
+
+      // 同步更新下拉式選單的值
+      const selectEl = document.getElementById('lessonSelect');
+      if (selectEl && selectEl.value !== scope) {
+        selectEl.value = scope;
+      }
+
+      if (currentPracticeMode === 'match') {
+        initMatchGame();
+      } else if (currentPracticeMode === 'cloze') {
+        initClozeGame();
+      } else {
+        resetCurrentExam();
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setSafeText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.innerText = text;
+    }
+
+    function resetCurrentExam() {
+      // 篩選題目
+      if (currentPracticeMode === 'mistakes') {
+        activeQuestions = QUESTION_BANK.filter(q => mistakeIds.has(q.id));
+      } else if (currentScope === 'all') {
+        // 七～十二課總複習：隨機抽出 25 題
+        activeQuestions = shuffleArray(QUESTION_BANK).slice(0, 25);
+      } else {
+        activeQuestions = QUESTION_BANK.filter(q => q.lesson === currentScope);
+      }
+
+      currentIndex = 0;
+      userAnswers = {};
+      revealedIds = {};
+      isSubmitted = false;
+
+      const submitBtn = document.getElementById('submitExamBtn');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.onclick = preSubmitCheck;
+        submitBtn.innerHTML = '<span>📮</span> 交卷看成績與能力分析';
+        submitBtn.className = 'w-full py-3 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm sm:text-base shadow-md transition active:scale-98 flex items-center justify-center gap-2';
+      }
+
+      setSafeText('totalQNumDisplay', activeQuestions.length);
+      updateAnsweredCounter();
+      startTimer();
+      renderOMRCard();
+      renderCurrentQuestion();
+    }
+
+    /* =========================================================================
+     * 6. 題目、長文與選項渲染邏輯
+     * ========================================================================= */
+    function renderCurrentQuestion() {
+      const q = activeQuestions[currentIndex];
+      if (!q) return;
+
+      const lessonNames = {
+        L7: '❄️ 第七課生字',
+        L8: '🏖️ 第八課生字',
+        L9: '⛰️ 第九課生字',
+        L10: '🎊 第十課生字',
+        L11: '🔧 第十一課生字',
+        L12: '🧧 第十二課生字'
+      };
+
+      setSafeText('lessonTagBadge', lessonNames[q.lesson] || '國語生字');
+      setSafeText('categoryBadge', q.categoryName);
+      setSafeText('examRefTag', q.examRef);
+      setSafeText('currentQNumDisplay', currentIndex + 1);
+
+      // 處理閱讀理解短文區塊
+      const passageContainer = document.getElementById('passageContainer');
+      if (passageContainer) {
+        if (q.passageId && PASSAGES[q.passageId]) {
+          const pData = PASSAGES[q.passageId];
+          passageContainer.classList.remove('hidden');
+          setSafeText('passageTitle', pData.title);
+          const pBody = document.getElementById('passageBody');
+          if (pBody) {
+            pBody.innerHTML = pData.paragraphs
+              .map(p => `<p class="indent-8">${p}</p>`)
+              .join('');
+          }
+        } else {
+          passageContainer.classList.add('hidden');
+        }
+      }
+
+      // 題幹文字
+      setSafeText('questionStem', `${currentIndex + 1}. ${q.stem}`);
+
+      // 渲染四個選項
+      const optionsContainer = document.getElementById('optionsContainer');
+      if (optionsContainer) {
+        optionsContainer.innerHTML = '';
+        const numSymbols = ['①', '②', '③', '④'];
+        const chosen = userAnswers[q.id];
+        const showResult = isSubmitted || Boolean(revealedIds[q.id]);
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          let btnClass = 'w-full text-left p-4 rounded-2xl border-2 font-bold transition flex items-start gap-3 ';
+
+          if (showResult) {
+            if (idx === q.answer) {
+              btnClass += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-xs';
+            } else if (chosen === idx && idx !== q.answer) {
+              btnClass += 'bg-rose-50 border-rose-500 text-rose-950';
+            } else {
+              btnClass += 'bg-stone-50 border-stone-200 text-stone-500 opacity-75';
+            }
+          } else if (chosen === idx) {
+            btnClass += 'bg-amber-100 border-amber-500 text-amber-950 shadow-xs';
+          } else {
+            btnClass += 'bg-white hover:bg-amber-50/60 border-stone-200 hover:border-amber-400 text-stone-800';
+          }
+
+          btn.className = btnClass;
+          btn.onclick = () => selectOption(idx);
+
+          let statusBadge = '';
+          if (showResult) {
+            if (idx === q.answer) {
+              statusBadge = '<span class="ml-auto shrink-0 text-xs font-black bg-emerald-500 text-white px-2.5 py-0.5 rounded-full">✓ 正確答案</span>';
+            } else if (chosen === idx) {
+              statusBadge = '<span class="ml-auto shrink-0 text-xs font-black bg-rose-500 text-white px-2.5 py-0.5 rounded-full">✕ 你的選擇</span>';
+            }
+          }
+
+          btn.innerHTML = `
+            <span class="text-lg font-black shrink-0 ${chosen === idx ? 'text-amber-600' : 'text-stone-400'}">${numSymbols[idx]}</span>
+            <span class="flex-1 leading-relaxed">${optText}</span>
+            ${statusBadge}
+          `;
+          optionsContainer.appendChild(btn);
+        });
+      }
+
+      // 老師解題小叮嚀解析區
+      const expBox = document.getElementById('explanationBox');
+      if (expBox) {
+        const showExp = isSubmitted || Boolean(revealedIds[q.id]);
+        if (showExp) {
+          expBox.classList.remove('hidden');
+          const chosen = userAnswers[q.id];
+          const isCorrect = chosen === q.answer;
+          setSafeText('explanationStatusIcon', chosen === undefined ? '💡' : (isCorrect ? '🎉' : '🧐'));
+          setSafeText(
+            'explanationTitle',
+            chosen === undefined
+              ? `老師解題小叮嚀（正確答案：${['①', '②', '③', '④'][q.answer]}）`
+              : isCorrect
+                ? `答對了！老師解題小叮嚀`
+                : `再想一想！正確答案是 ${['①', '②', '③', '④'][q.answer]}`
+          );
+          setSafeText('explanationText', q.explanation);
+        } else {
+          expBox.classList.add('hidden');
+        }
+      }
+
+      // 上一題／下一題按鈕狀態
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      if (prevBtn) {
+        prevBtn.disabled = currentIndex === 0;
+        prevBtn.classList.toggle('opacity-40', currentIndex === 0);
+      }
+      if (nextBtn) {
+        if (currentIndex === activeQuestions.length - 1) {
+          nextBtn.innerText = isSubmitted ? '📊 看成績單' : '📮 準備交卷';
+        } else {
+          nextBtn.innerText = '下一題 ➡';
+        }
+      }
+
+      renderOMRCard();
+    }
+
+    function selectOption(optionIndex) {
+      if (isSubmitted) return;
+      const q = activeQuestions[currentIndex];
+      userAnswers[q.id] = optionIndex;
+      if (optionIndex !== q.answer) {
+        mistakeIds.add(q.id);
+      } else {
+        mistakeIds.delete(q.id);
+      }
+      updateMistakeBadge();
+      playTone(520, 0.08);
+      updateAnsweredCounter();
+      renderCurrentQuestion();
+    }
+
+    function revealSingleAnswer() {
+      const q = activeQuestions[currentIndex];
+      if (!q) return;
+      revealedIds[q.id] = true;
+      playTone(640, 0.1);
+      renderCurrentQuestion();
+    }
+
+    function goPrevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function goNextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      } else if (!isSubmitted) {
+        preSubmitCheck();
+      } else {
+        document.getElementById('resultModal').classList.remove('hidden');
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx >= 0 && idx < activeQuestions.length) {
+        currentIndex = idx;
+        renderCurrentQuestion();
+      }
+    }
+
+    /* =========================================================================
+     * 7. 模擬 2B 鉛筆畫記答案卡與計數器
+     * ========================================================================= */
+    function updateAnsweredCounter() {
+      const answered = activeQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      setSafeText('answeredCountBadge', `${answered} / ${activeQuestions.length}`);
+    }
+
+    function renderOMRCard() {
+      const grid = document.getElementById('omrGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const numSymbols = ['1', '2', '3', '4'];
+
+      activeQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[q.id];
+        const isCurrent = idx === currentIndex;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between px-2.5 py-1.5 rounded-xl cursor-pointer transition ${
+          isCurrent ? 'bg-amber-100/90 ring-2 ring-amber-400' : 'hover:bg-stone-100'
+        }`;
+        row.onclick = () => jumpToQuestion(idx);
+
+        const bubblesHtml = numSymbols.map((num, optIdx) => {
+          let bubbleStyle = 'border-stone-300 text-stone-500 bg-white';
+          if (isSubmitted) {
+            if (optIdx === q.answer) {
+              bubbleStyle = 'bg-emerald-500 border-emerald-600 text-white font-black';
+            } else if (chosen === optIdx) {
+              bubbleStyle = 'bg-rose-500 border-rose-600 text-white font-black';
+            }
+          } else if (chosen === optIdx) {
+            bubbleStyle = 'bg-stone-800 border-stone-900 text-white font-black';
+          }
+          return `<span class="w-6 h-6 rounded-full border text-xs flex items-center justify-center ${bubbleStyle}">${num}</span>`;
+        }).join('');
+
+        row.innerHTML = `
+          <span class="text-xs font-black w-8 ${isCurrent ? 'text-amber-800' : 'text-stone-600'}">
+            ${String(idx + 1).padStart(2, '0')}.
+          </span>
+          <div class="flex items-center gap-1.5">
+            ${bubblesHtml}
+          </div>
+        `;
+        grid.appendChild(row);
+      });
+    }
+
+    /* =========================================================================
+     * 8. 交卷前防呆檢查、計分與五大能力診斷分析
+     * ========================================================================= */
+    function preSubmitCheck() {
+      if (activeQuestions.length === 0) return;
+      const unansweredCount = activeQuestions.filter(q => userAnswers[q.id] === undefined).length;
+      if (unansweredCount > 0) {
+        setSafeText('unansweredDesc', `你還有 ${unansweredCount} 題還沒畫記答案，要先回去把題目寫完，還是直接交卷呢？`);
+        document.getElementById('unansweredModal').classList.remove('hidden');
+      } else {
+        handleSubmitExam();
+      }
+    }
+
+    function jumpToFirstUnanswered() {
+      document.getElementById('unansweredModal').classList.add('hidden');
+      const firstEmptyIdx = activeQuestions.findIndex(q => userAnswers[q.id] === undefined);
+      if (firstEmptyIdx !== -1) {
+        jumpToQuestion(firstEmptyIdx);
+      }
+    }
+
+    function confirmDirectSubmit() {
+      document.getElementById('unansweredModal').classList.add('hidden');
+      handleSubmitExam();
+    }
+
+    function handleSubmitExam() {
+      if (activeQuestions.length === 0) return;
+
+      isSubmitted = true;
+      stopTimer();
+
+      let correctCount = 0;
+      const abilityStats = {
+        polysemy: { label: '一字多義情境推論', total: 0, correct: 0 },
+        phonology: { label: '同音字與形近字辨析', total: 0, correct: 0 },
+        vocabulary: { label: '語詞情境與近反義詞', total: 0, correct: 0 },
+        grammar: { label: '句意轉換、標點與量詞', total: 0, correct: 0 },
+        reading: { label: '課文主題閱讀理解', total: 0, correct: 0 }
+      };
+
+      activeQuestions.forEach(q => {
+        const cat = abilityStats[q.category] ? q.category : 'vocabulary';
+        abilityStats[cat].total++;
+        if (userAnswers[q.id] === q.answer) {
+          correctCount++;
+          abilityStats[cat].correct++;
+          mistakeIds.delete(q.id);
+        } else {
+          mistakeIds.add(q.id);
+        }
+      });
+
+      updateMistakeBadge();
+
+      const score = Math.round((correctCount / activeQuestions.length) * 100);
+      setSafeText('finalScoreText', score);
+      setSafeText('finalCorrectRatio', `${correctCount} / ${activeQuestions.length}`);
+      setSafeText('finalTimeSpent', document.getElementById('timerText')?.innerText || '00:00');
+
+      let praise = '繼續加油！把答錯的題目點開解析看一看，下次一定更進步！';
+      if (score === 100) {
+        praise = '太厲害了！滿分 100 分！你完全掌握了課本生字與學力測驗題型！';
+      } else if (score >= 85) {
+        praise = '表現非常優秀！只差一點點就滿分了，快看看錯題解析吧！';
+      } else if (score >= 70) {
+        praise = '很棒的表現！多練習一字多義與閱讀理解，成績會更上一層樓！';
+      }
+      setSafeText('resultPraiseText', praise);
+
+      // 渲染能力指標長條圖
+      const barsContainer = document.getElementById('abilityBarsContainer');
+      if (barsContainer) {
+        barsContainer.innerHTML = '';
+        Object.values(abilityStats).forEach(stat => {
+          if (stat.total === 0) return;
+          const pct = Math.round((stat.correct / stat.total) * 100);
+          const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 60 ? 'bg-amber-500' : 'bg-rose-500';
+          barsContainer.innerHTML += `
+            <div>
+              <div class="flex justify-between text-xs font-bold text-stone-700 mb-1">
+                <span>${stat.label}</span>
+                <span>${stat.correct} / ${stat.total} 題 (${pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      const submitBtn = document.getElementById('submitExamBtn');
+      if (submitBtn) {
+        submitBtn.innerHTML = '<span>📊</span> 重新打開成績單';
+        submitBtn.onclick = () => document.getElementById('resultModal').classList.remove('hidden');
+      }
+
+      renderCurrentQuestion();
+      document.getElementById('resultModal').classList.remove('hidden');
+
+      if (score >= 80 && typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      }
+    }
+
+    function closeResultModal() {
+      document.getElementById('resultModal').classList.add('hidden');
+    }
+
+    function restartExamFromModal() {
+      closeResultModal();
+      const submitBtn = document.getElementById('submitExamBtn');
+      if (submitBtn) {
+        submitBtn.onclick = preSubmitCheck;
+      }
+      resetCurrentExam();
+    }
+
+    /* =========================================================================
+     * 9. 課本第7～12課生字小辭典彈窗邏輯（支援搜尋與點擊發音）
+     * ========================================================================= */
+    function openDictionaryModal() {
+      document.getElementById('dictionaryModal').classList.remove('hidden');
+      const targetTab = currentScope === 'all' ? 'ALL' : currentScope;
+      setDictionaryTab(targetTab);
+    }
+
+    function closeDictionaryModal() {
+      document.getElementById('dictionaryModal').classList.add('hidden');
+    }
+
+    function setDictionaryTab(filterKey) {
+      currentDictTab = filterKey;
+      renderDictionaryList(filterKey);
+    }
+
+    function clearDictSearch() {
+      const input = document.getElementById('dictSearchInput');
+      if (input) input.value = '';
+      renderDictionaryList(currentDictTab);
+    }
+
+    function renderDictionaryList(filterKey) {
+      const tabs = ['ALL', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(t === 'ALL' ? 'dictTabAll' : `dictTab${t}`);
+        if (!btn) return;
+        if (t === filterKey) {
+          btn.className = 'py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-teal-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'py-1.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-teal-50 transition';
+        }
+      });
+
+      const container = document.getElementById('dictionaryContent');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const keyword = (document.getElementById('dictSearchInput')?.value || '').trim();
+      const lessonOrder = keyword ? ['L7', 'L8', 'L9', 'L10', 'L11', 'L12'] : (filterKey === 'ALL' ? ['L7', 'L8', 'L9', 'L10', 'L11', 'L12'] : [filterKey]);
+      const lessonLabel = { L7: '第七課', L8: '第八課', L9: '第九課', L10: '第十課', L11: '第十一課', L12: '第十二課' };
+
+      let matchCount = 0;
+
+      lessonOrder.forEach(lKey => {
+        const entries = DICTIONARY_DATA[lKey] || [];
+        entries.forEach(item => {
+          if (keyword) {
+            const inWord = item.word.includes(keyword);
+            const inBopomofo = item.bopomofo.includes(keyword);
+            const inExamples = item.examples.some(ex => ex.includes(keyword));
+            const inSenses = item.senses.some(s => s.includes(keyword));
+            if (!inWord && !inBopomofo && !inExamples && !inSenses) return;
+          }
+
+          matchCount++;
+          const card = document.createElement('div');
+          card.className = 'bg-stone-50 border border-stone-200 rounded-2xl p-4 flex flex-col justify-between gap-2 hover:border-teal-400 transition';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div onclick="speakText('${item.word}')" class="w-14 h-14 rounded-2xl bg-amber-100 border-2 border-amber-300 hover:bg-amber-200 cursor-pointer flex items-center justify-center shrink-0 transition" title="點擊聽生字發音">
+                  <ruby class="text-2xl font-black text-stone-800">
+                    ${item.word}
+                    <rt class="text-[11px] text-amber-800">${item.bopomofo}</rt>
+                  </ruby>
+                </div>
+                <div>
+                  <span class="text-[11px] font-black text-teal-700 bg-teal-100 px-2 py-0.5 rounded-md">${lessonLabel[lKey]}</span>
+                  <div class="mt-1.5 space-y-1 text-xs sm:text-sm text-stone-700 font-medium">
+                    ${item.senses.map(s => `<p>${s}</p>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <button onclick="speakText('${item.word}')" class="w-8 h-8 rounded-full bg-white border border-stone-200 hover:bg-amber-100 text-sm flex items-center justify-center shrink-0 transition" title="朗讀生字">
+                🔊
+              </button>
+            </div>
+            <div class="pt-2 border-t border-stone-200/80 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-black text-stone-500">課本例詞：</span>
+              ${item.examples.map(ex => `<button onclick="speakText('${ex}')" class="text-xs font-bold bg-white hover:bg-amber-100 border border-amber-200 text-amber-900 px-2 py-0.5 rounded-lg transition cursor-pointer" title="點擊聽例詞發音">🔊 ${ex}</button>`).join('')}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      });
+
+      if (matchCount === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-10 text-center text-stone-500 font-bold">
+            找不到與「${keyword}」相關的生字或例詞，試試看其他關鍵字吧！
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+     * 10. 計時器、字體字級切換、語音朗讀與音效工具
+     * ========================================================================= */
+    function startTimer() {
+      stopTimer();
+      timerSeconds = 0;
+      setSafeText('timerText', '00:00');
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const secs = String(timerSeconds % 60).padStart(2, '0');
+        setSafeText('timerText', `${mins}:${secs}`);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function toggleFontFamily() {
+      isKaiFont = !isKaiFont;
+      document.body.classList.toggle('font-mode-kai', isKaiFont);
+      document.body.classList.toggle('font-mode-sans', !isKaiFont);
+      setSafeText('fontFamilyToggleBtn', isKaiFont ? '字體：標楷體 ✍️' : '字體：黑體 ✍️');
+    }
+
+    function toggleFontSize() {
+      isLargeFont = !isLargeFont;
+      document.documentElement.style.fontSize = isLargeFont ? '18px' : '16px';
+      setSafeText('fontToggleBtn', isLargeFont ? '字級：大 🔍' : '字級：中 🔍');
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function readCurrentQuestionAloud() {
+      const q = activeQuestions[currentIndex];
+      if (!q) return;
+      const fullText = `${q.stem}。選項一：${q.options[0]}。選項二：${q.options[1]}。選項三：${q.options[2]}。選項四：${q.options[3]}`;
+      speakText(fullText);
+    }
+
+    function readPassageAloud() {
+      const q = activeQuestions[currentIndex];
+      if (!q || !q.passageId || !PASSAGES[q.passageId]) return;
+      const p = PASSAGES[q.passageId];
+      speakText(`${p.title}。${p.paragraphs.join('。')}`);
+    }
+
+    function playTone(freq, duration) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {
+        // 忽略瀏覽器自動播放限制
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.innerText = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2600);
+    }
+
+    /* =========================================================================
+     * 11. 遊戲模式 A：⚡ 語詞意思閃電配對邏輯
+     * ========================================================================= */
+    function getScopedDictionaryEntries() {
+      if (currentScope === 'all') {
+        return [
+          ...DICTIONARY_DATA.L7,
+          ...DICTIONARY_DATA.L8,
+          ...DICTIONARY_DATA.L9,
+          ...DICTIONARY_DATA.L10,
+          ...DICTIONARY_DATA.L11,
+          ...DICTIONARY_DATA.L12
+        ];
+      }
+      return DICTIONARY_DATA[currentScope] || DICTIONARY_DATA.L12;
+    }
+
+    function initMatchGame() {
+      const pool = shuffleArray(getScopedDictionaryEntries()).slice(0, 6);
+      matchPairs = pool.map((entry, idx) => {
+        const rawSense = entry.senses[Math.floor(Math.random() * entry.senses.length)];
+        const cleanSense = rawSense.replace(/^[①②③④]\s*/, '');
+        return {
+          pairId: idx,
+          word: entry.word,
+          bopomofo: entry.bopomofo,
+          sense: cleanSense,
+          example: entry.examples[0] || ''
+        };
+      });
+
+      selectedLeftIdx = null;
+      selectedRightIdx = null;
+      matchedCount = 0;
+      matchCombo = 0;
+
+      document.getElementById('matchWinBanner').classList.add('hidden');
+      updateMatchHeader();
+
+      const leftItems = shuffleArray(matchPairs.map(p => ({ ...p, matched: false })));
+      const rightItems = shuffleArray(matchPairs.map(p => ({ ...p, matched: false })));
+
+      window._matchLeft = leftItems;
+      window._matchRight = rightItems;
+      renderMatchBoards();
+    }
+
+    function updateMatchHeader() {
+      setSafeText('matchProgressText', `${matchedCount} / ${matchPairs.length}`);
+      setSafeText('matchComboText', `🔥 ${matchCombo}`);
+    }
+
+    function renderMatchBoards() {
+      const leftCol = document.getElementById('matchLeftCol');
+      const rightCol = document.getElementById('matchRightCol');
+      if (!leftCol || !rightCol) return;
+
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      window._matchLeft.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        let cls = 'w-full p-3.5 rounded-2xl border-2 font-black flex items-center justify-between transition ';
+        if (item.matched) {
+          cls += 'bg-emerald-50 border-emerald-400 text-emerald-700 opacity-60 cursor-default';
+        } else if (selectedLeftIdx === idx) {
+          cls += 'bg-amber-100 border-amber-500 text-amber-950 scale-[1.02] shadow-sm';
+        } else {
+          cls += 'bg-stone-50 hover:bg-amber-50 border-stone-200 hover:border-amber-400 text-stone-800';
+        }
+        btn.className = cls;
+        btn.disabled = item.matched;
+        btn.onclick = () => handleMatchClick('left', idx);
+        btn.innerHTML = `
+          <ruby class="text-2xl sm:text-3xl font-black">
+            ${item.word}
+            <rt class="text-xs text-amber-700">${item.bopomofo}</rt>
+          </ruby>
+          <span class="text-xs font-bold ${item.matched ? 'text-emerald-600' : 'text-stone-400'}">
+            ${item.matched ? '✓ 已配對' : '🔊 點選'}
+          </span>
+        `;
+        leftCol.appendChild(btn);
+      });
+
+      window._matchRight.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        let cls = 'w-full p-3.5 rounded-2xl border-2 font-bold text-left text-sm sm:text-base flex items-center justify-between gap-2 transition ';
+        if (item.matched) {
+          cls += 'bg-emerald-50 border-emerald-400 text-emerald-800 opacity-60 cursor-default';
+        } else if (selectedRightIdx === idx) {
+          cls += 'bg-teal-100 border-teal-500 text-teal-950 scale-[1.01] shadow-sm';
+        } else {
+          cls += 'bg-white hover:bg-teal-50/50 border-stone-200 hover:border-teal-400 text-stone-800';
+        }
+        btn.className = cls;
+        btn.disabled = item.matched;
+        btn.onclick = () => handleMatchClick('right', idx);
+        btn.innerHTML = `
+          <span>${item.sense}</span>
+          ${item.matched ? `<span class="shrink-0 text-xs font-black bg-emerald-500 text-white px-2 py-0.5 rounded-full">例：${item.example}</span>` : ''}
+        `;
+        rightCol.appendChild(btn);
+      });
+    }
+
+    function handleMatchClick(side, idx) {
+      if (side === 'left') {
+        selectedLeftIdx = idx;
+        speakText(window._matchLeft[idx].word);
+      } else {
+        selectedRightIdx = idx;
+      }
+
+      if (selectedLeftIdx !== null && selectedRightIdx !== null) {
+        const leftObj = window._matchLeft[selectedLeftIdx];
+        const rightObj = window._matchRight[selectedRightIdx];
+
+        if (leftObj.pairId === rightObj.pairId) {
+          leftObj.matched = true;
+          rightObj.matched = true;
+          matchedCount++;
+          matchCombo++;
+          playTone(680, 0.12);
+          showToast(`太棒了！「${leftObj.word}」配對成功（例詞：${leftObj.example}）`);
+        } else {
+          matchCombo = 0;
+          playTone(240, 0.16);
+          const rightBtn = document.getElementById('matchRightCol')?.children[selectedRightIdx];
+          if (rightBtn) rightBtn.classList.add('animate-shake');
+          showToast(`再想一想喔！「${leftObj.word}」不是這個意思～`);
+        }
+        selectedLeftIdx = null;
+        selectedRightIdx = null;
+        updateMatchHeader();
+
+        if (matchedCount === matchPairs.length) {
+          document.getElementById('matchWinBanner').classList.remove('hidden');
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+          }
+        }
+      }
+      renderMatchBoards();
+    }
+
+    /* =========================================================================
+     * 12. 遊戲模式 B：🧩 課本例詞填填看邏輯
+     * ========================================================================= */
+    function initClozeGame() {
+      const entries = getScopedDictionaryEntries();
+      const allExamples = [
+        ...DICTIONARY_DATA.L7,
+        ...DICTIONARY_DATA.L8,
+        ...DICTIONARY_DATA.L9,
+        ...DICTIONARY_DATA.L10,
+        ...DICTIONARY_DATA.L11,
+        ...DICTIONARY_DATA.L12
+      ].flatMap(e => e.examples);
+
+      const selectedEntries = shuffleArray(entries).slice(0, 10);
+      clozeQuestions = selectedEntries.map(entry => {
+        const targetExample = entry.examples[Math.floor(Math.random() * entry.examples.length)];
+        const senseHint = entry.senses.map(s => s.replace(/^[①②③④]\s*/, '')).join('；');
+        const distractors = shuffleArray(
+          allExamples.filter(ex => ex !== targetExample && ex.length === targetExample.length)
+        ).slice(0, 3);
+
+        while (distractors.length < 3) {
+          const fallback = allExamples[Math.floor(Math.random() * allExamples.length)];
+          if (fallback !== targetExample && !distractors.includes(fallback)) {
+            distractors.push(fallback);
+          }
+        }
+
+        const options = shuffleArray([targetExample, ...distractors]);
+        return {
+          word: entry.word,
+          bopomofo: entry.bopomofo,
+          senseHint,
+          targetExample,
+          options
+        };
+      });
+
+      clozeIdx = 0;
+      clozeScore = 0;
+      document.getElementById('clozeCardBody')?.classList.remove('hidden');
+      document.getElementById('clozeFinishBanner')?.classList.add('hidden');
+      renderClozeQuestion();
+    }
+
+    function renderClozeQuestion() {
+      const q = clozeQuestions[clozeIdx];
+      if (!q) return;
+
+      clozeAnswered = false;
+      setSafeText('clozeIndexText', clozeIdx + 1);
+      setSafeText('clozeTotalText', clozeQuestions.length);
+
+      const scopeLabelMap = {
+        L7: '第7課生字', L8: '第8課生字', L9: '第9課生字',
+        L10: '第10課生字', L11: '第11課生字', L12: '第12課生字', all: '七～十二課總複習'
+      };
+      setSafeText('clozeLessonTag', scopeLabelMap[currentScope] || '課本生字');
+      setSafeText('clozeHintText', `這個語詞包含生字「${q.word}（${q.bopomofo}）」，意思是：「${q.senseHint}」。請問下列哪一個是課本裡的正確例詞？`);
+
+      const grid = document.getElementById('clozeOptionsGrid');
+      grid.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'p-4 rounded-2xl border-2 border-stone-200 hover:border-teal-500 hover:bg-teal-50/60 bg-white font-black text-lg text-stone-800 transition text-center shadow-2xs';
+        btn.innerText = opt;
+        btn.onclick = () => checkClozeAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('clozeFeedbackBox').classList.add('hidden');
+      document.getElementById('clozeNextBtn').classList.add('hidden');
+    }
+
+    function checkClozeAnswer(chosen, clickedBtn) {
+      if (clozeAnswered) return;
+      clozeAnswered = true;
+      const q = clozeQuestions[clozeIdx];
+      const isRight = chosen === q.targetExample;
+
+      const buttons = document.getElementById('clozeOptionsGrid').querySelectorAll('button');
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.innerText === q.targetExample) {
+          b.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-black text-lg text-emerald-900 text-center';
+        } else if (b === clickedBtn && !isRight) {
+          b.className = 'p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-black text-lg text-rose-900 text-center';
+        } else {
+          b.className = 'p-4 rounded-2xl border-2 border-stone-200 bg-stone-50 font-bold text-lg text-stone-400 text-center opacity-70';
+        }
+      });
+
+      const fbBox = document.getElementById('clozeFeedbackBox');
+      const fbTitle = document.getElementById('clozeFeedbackTitle');
+      const fbDetail = document.getElementById('clozeFeedbackDetail');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      if (isRight) {
+        clozeScore++;
+        playTone(620, 0.12);
+        speakText(q.targetExample);
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-300');
+        fbTitle.className = 'font-black text-base text-emerald-900 mb-1';
+        fbTitle.innerText = `🎉 答對了！正確例詞是「${q.targetExample}」`;
+        fbDetail.className = 'text-sm font-medium text-emerald-800';
+        fbDetail.innerText = `生字「${q.word}（${q.bopomofo}）」在課本中的解釋為：${q.senseHint}。`;
+      } else {
+        playTone(250, 0.15);
+        fbBox.classList.add('bg-rose-50', 'border-rose-300');
+        fbTitle.className = 'font-black text-base text-rose-900 mb-1';
+        fbTitle.innerText = `🧐 差一點點！正確例詞是「${q.targetExample}」`;
+        fbDetail.className = 'text-sm font-medium text-rose-800';
+        fbDetail.innerText = `記住囉！「${q.targetExample}」才是包含「${q.word}（${q.bopomofo}）」的課本例詞。`;
+      }
+
+      const nextBtn = document.getElementById('clozeNextBtn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.innerText = clozeIdx === clozeQuestions.length - 1 ? '🏆 看本回得分' : '下一題 ➡';
+    }
+
+    function nextClozeQuestion() {
+      if (clozeIdx < clozeQuestions.length - 1) {
+        clozeIdx++;
+        renderClozeQuestion();
+      } else {
+        document.getElementById('clozeCardBody')?.classList.add('hidden');
+        const banner = document.getElementById('clozeFinishBanner');
+        if (banner) {
+          banner.classList.remove('hidden');
+          setSafeText('clozeFinishSummary', `你在這回合總共答對了 ${clozeScore} / ${clozeQuestions.length} 題！`);
+        }
+        if (clozeScore >= 8 && typeof confetti === 'function') {
+          confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+        }
+      }
+    }
+
+    /* =========================================================================
+     * 13. 鍵盤快捷鍵支援 (1-4選答案、左右鍵換題、ESC關閉彈窗)
+     * ========================================================================= */
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+      if (e.key === 'Escape') {
+        closeDictionaryModal();
+        closeResultModal();
+        document.getElementById('unansweredModal')?.classList.add('hidden');
+        return;
+      }
+
+      if (currentPracticeMode === 'exam' || currentPracticeMode === 'mistakes') {
+        const resultOpen = !document.getElementById('resultModal')?.classList.contains('hidden');
+        const dictOpen = !document.getElementById('dictionaryModal')?.classList.contains('hidden');
+        const unansOpen = !document.getElementById('unansweredModal')?.classList.contains('hidden');
+        if (resultOpen || dictOpen || unansOpen) return;
+
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          selectOption(Number(e.key) - 1);
+        } else if (e.key === 'ArrowLeft') {
+          goPrevQuestion();
+        } else if (e.key === 'ArrowRight') {
+          goNextQuestion();
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      switchExamScope('L12');
+    });
+  </script>
+</body>
+</html>
